@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Tableau de bord{% endblock %}
+
+{% block body %}
+<h1>Tableau de bord Admin</h1>
+
+<h2>Articles</h2>
+<ul>
+    {% for article in articles %}
+        <li>
+            {{ article.nom }} 
+            <a href="{{ path('app_article_edit', {'id': article.id}) }}"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="{{ path('app_article_delete', {'id': article.id}) }}"><i class="fa-solid fa-trash"></i></a>
+
+        </li>
+    {% else %}
+        <li>Aucun article pour le moment</li>
+    {% endfor %}
+</ul>
+<a href="{{ path('app_article_new') }}"><i class="fa-solid fa-plus"></i></a>
+
+
+<hr>
+
+<h2>Catégories</h2>
+<ul>
+    {% for categorie in categories %}
+        <li>
+            {{ categorie.nom }}
+            <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="{{ path('app_categorie_delete', {'id': categorie.id}) }}"><i class="fa-solid fa-trash"></i></a>
+        </li>
+    {% else %}
+        <li>Aucune catégorie pour le moment</li>
+    {% endfor %}
+</ul>
+<a href="{{ path('app_categorie_new') }}"><i class="fa-solid fa-plus"></i></a>
+
+<hr>
+
+<h2>Magasins</h2>
+<ul>
+    {% for magasin in magasins %}
+        <li>
+            {{ magasin.nom }}
+            <a href="{{ path('app_magasin_edit', {'id': magasin.id}) }}"><i class="fa-regular fa-pen-to-square"></i></a>
+            <a href="{{ path('app_magasin_delete', {'id': magasin.id}) }}"><i class="fa-solid fa-trash"></i></a>
+        </li>
+    {% else %}
+        <li>Aucun magasin pour le moment</li>
+    {% endfor %}
+</ul>
+<a href="{{ path('app_magasin_new') }}"><i class="fa-solid fa-plus"></i></a>
+
+
+
+{% endblock %}
