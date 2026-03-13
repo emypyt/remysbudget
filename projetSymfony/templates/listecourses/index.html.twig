@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Listecourses index{% endblock %}
+
+{% block body %}
+    <h1>Listecourses index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for listecourse in listecourses %}
+            <tr>
+                <td>{{ listecourse.id }}</td>
+                <td>{{ listecourse.nom }}</td>
+                <td>
+                    <a href="{{ path('app_listecourses_show', {'id': listecourse.id}) }}">show</a>
+                    <a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_listecourses_new') }}">Create new</a>
+{% endblock %}

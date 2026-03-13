@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Listecourses{% endblock %}
+
+{% block body %}
+    <h1>Edit Listecourses</h1>
+
+    {{ include('listecourses/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_listecourses_index') }}">back to list</a>
+
+    {{ include('listecourses/_delete_form.html.twig') }}
+{% endblock %}
