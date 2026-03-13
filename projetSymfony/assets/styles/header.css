@@ -1,0 +1,15 @@
+header{
+    display: flex;
+    background-color: white;
+    max-height: 20vh;
+    max-width: 100%;
+    justify-content: space-between;
+}
+ header img{
+     max-height: 100px;
+     max-width: 200px;
+ }
+
+ header i {
+
+ }

@@ -1,0 +1,61 @@
+/*----------PAGE REGISTER----------*/
+body {
+    background-image: url("../img/background.png");
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+form {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: white;
+
+    border-radius: 100%;
+    padding: 100px;
+}
+
+.titre {
+    color: var(--bleufonce);
+}
+
+.soustitre {
+    font-style: italic;
+    color: var(--bleufonce);
+}
+
+.stonks {
+    width: auto;
+    height: 10%;
+}
+
+.form-control{
+    width: 80%;
+}
+
+.form-control,
+.bouton {
+    margin: 5px;
+    padding: 5px;
+    border-radius: 5px;
+    border-width: 1px;
+    border-color: lightgrey;
+}
+
+.bouton {
+    background-color: var(--bleufonce);
+    color: white;
+    width: 60%;
+
+}
+
+.lien {
+    color: var(--bleufonce);
+    opacity: 50%;
+    text-decoration: none;
+    padding: 10px;
+}
