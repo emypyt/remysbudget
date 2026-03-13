@@ -1,10 +1,11 @@
-/*----------PAGE REGISTER----------*/
+/*----------PAGE LOGIN----------*/
 body {
     background-image: url("../img/background.png");
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    font-family: lexend;
 }
 
 form {
@@ -14,8 +15,10 @@ form {
     align-items: center;
 
     background-color: white;
+    border: 5px solid #FFE02D;
+    
 
-    border-radius: 100%;
+    border-radius: 100%; 
     padding: 100px;
 }
 
@@ -50,7 +53,7 @@ form {
     background-color: var(--bleufonce);
     color: white;
     width: 60%;
-
+    
 }
 
 .lien {
@@ -59,3 +62,4 @@ form {
     text-decoration: none;
     padding: 10px;
 }
+
