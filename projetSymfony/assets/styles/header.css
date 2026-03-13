@@ -1,0 +1,12 @@
+header{
+    display: flex;
+
+}
+ header img{
+     max-height: 100px;
+     max-width: 200px;
+ }
+
+ header i {
+
+ }
