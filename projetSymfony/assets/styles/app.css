@@ -1,3 +1,8 @@
 :root {
     --bleufonce: #023048;
 }
+
+body {
+    background-image: url("../img/background.png");
+    margin: 0px;
+}
