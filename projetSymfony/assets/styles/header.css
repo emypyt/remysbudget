@@ -1,15 +1,41 @@
 header{
     display: flex;
-    background-color: white;
-    max-height: 20vh;
-    max-width: 100%;
+    align-items: center;
     justify-content: space-between;
+
+    background-color: white;
+
+    padding: 10px 30px;
+
+    border-bottom: 5px solid #f5c400;
 }
- header img{
-     max-height: 100px;
-     max-width: 200px;
- }
 
- header i {
 
- }
+header img{
+    max-height: 70px;
+}
+
+/* titre au centre */
+header h1{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 32px;
+    font-weight: bold;
+    color: #1f3c48;
+}
+
+/* zone utilisateur */
+.user{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 20px;
+}
+
+/* icône */
+.user i{
+    font-size: 28px;
+}
