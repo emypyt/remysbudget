@@ -17,8 +17,18 @@ class RegistrationFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('email')
-            ->add('pseudo')
+            ->add('email', null, [
+                'label' => false,
+                'attr' => [
+                    'placeholder' => 'email@univ-lyon1.fr'
+                ]
+            ])
+            ->add('pseudo', null, [
+                'label' => false,
+                'attr' => [
+                    'placeholder' => 'Pseudo'
+                ]
+            ])
             ->add('agreeTerms', CheckboxType::class, [
                 'mapped' => false,
                 'constraints' => [

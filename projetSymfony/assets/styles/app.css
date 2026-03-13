@@ -2,13 +2,14 @@
     --bleufonce: #023048;
 }
 
-/*----------PAGE REGISTER----------*/
+/*----------PAGE LOGIN----------*/
 body {
     background-image: url("../img/background.png");
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    font-family: lexend;
 }
 
 form {
@@ -18,6 +19,8 @@ form {
     align-items: center;
 
     background-color: white;
+    border: 5px solid #FFE02D;
+    
 
     border-radius: 100%; 
     padding: 100px;
@@ -63,3 +66,4 @@ form {
     text-decoration: none;
     padding: 10px;
 }
+
