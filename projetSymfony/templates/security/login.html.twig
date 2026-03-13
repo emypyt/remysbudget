@@ -8,16 +8,14 @@
             <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
         {% endif %}
 
-        {% if app.user %}
-            <div class="mb-3">
-                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
-            </div>
-        {% endif %}
 
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label for="username">Pseudo</label>
+        <h1 class="titre">Rémy's Budget</h1>
+        <h2 class="soustitre">Dépenser moins. Manger mieux. Cuisiner malin !</h2>
+
+        <img class="stonks" src="{{ asset('img/stonks.png') }}" alt="stonks">
+
         <input type="text" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="username" required autofocus>
-        <label for="password">Password</label>
+
         <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
         <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 
@@ -31,8 +29,10 @@
             </div>
         #}
 
-        <button class="btn btn-lg btn-primary" type="submit">
+        <button class="bouton" type="submit">
             Sign in
         </button>
+
+        <a href="" class="lien">Nouveau ? Créer un compte !</a>
     </form>
 {% endblock %}
