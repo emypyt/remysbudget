@@ -5,7 +5,7 @@
 {% block body %}
 
 <div class="jsp">
-    <h1 class="titre">👋 Bienvenue</h1>
+    <h1 class="titre">👋 Bienvenue {{ app.user.pseudo }}</h1>
 
 
 <div class="listes">
@@ -22,13 +22,13 @@
         {% for listecourse in listecourses %}
         <div class="liste">
                 <h2>{{ listecourse.nom }}</h2>
+                <!--rajouter les articles à afficher-->
                 <p>
-                    <a href="{{ path('app_listecourses_show', {'id': listecourse.id}) }}">show</a>
-                    <a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">edit</a>
+                    <a href="{{ path('app_listecourses_show', {'id': listecourse.id}) }}">Voir plus</a>
+                    <a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">Modifier</a>
                 </p>
                 </div>
-        {% else %}
-                <p colspan="3">no records found</p>
+        
         {% endfor %}
 
 
