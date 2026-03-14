@@ -23,7 +23,7 @@ security:
                 login_path: app_login
                 check_path: app_login
                 enable_csrf: true
-                default_target_path: app_article_index
+                default_target_path: app_listecourses_index
             logout:
                 path: app_logout
                 # where to redirect after logout
