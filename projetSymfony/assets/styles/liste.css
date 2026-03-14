@@ -12,6 +12,11 @@ html, body {
 
     min-height: calc(100vh - 25vh);
     margin: 5vh;
+    text-align: center;
+}
+
+.jsp2 {
+    border-color: #95A4D3;
 }
 
 .titre {
@@ -51,7 +56,7 @@ h2 {
     margin: 3%;
 }
 
-a {
+a:not(.x), .ajout{
     background-color: var(--bleufonce);
     color: white;
     width: 80%;
@@ -60,6 +65,58 @@ a {
     text-decoration: none;
     text-align: center;
 }
-a:hover{
+a:hover:not(.x), .ajout:hover{
     background-color: #95A4D3;
+}
+
+.entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.titre {
+    text-align: center;
+    flex: 1;
+}
+
+.x {
+    width: 60px;
+    color: black;
+    font-size: xx-large;
+    text-decoration: none;
+    padding: 20px;
+}
+
+.share {
+    max-width: 200px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;  
+    justify-content: center;
+    margin: 5px;
+}
+
+.share img {
+    align-items: center;
+    width:30px;
+}
+
+button:not(.btn):not(.ajout) {
+    background-color: #95A4D3;
+    color: white;
+    font-weight: bold;
+    font-size: x-large;
+    border-radius: 8px;
+}
+
+.btn img {
+    width: 50px;
+    
+}
+
+.btn {
+    background: none;
+    border: none;  
+    padding: 10px;  
 }

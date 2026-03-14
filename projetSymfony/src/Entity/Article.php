@@ -27,7 +27,11 @@ class Article
     #[ORM\ManyToMany(targetEntity: Categorie::class, inversedBy: 'articles')]
     private Collection $categories;
 
-
+    /**
+     * @var Collection<int, ArticleListe>
+     */
+    #[ORM\OneToMany(mappedBy: 'article', targetEntity: ArticleListe::class, orphanRemoval: true)]
+    private Collection $articleListes;
 
     public function __construct()
     {
@@ -87,5 +91,33 @@ class Article
         return $this;
     }
 
+    /**
+     * @return Collection<int, ArticleListe>
+     */
+    public function getArticleListes(): Collection
+    {
+        return $this->articleListes;
+    }
+
+    public function addArticleListe(ArticleListe $articleListe): static
+    {
+        if (!$this->articleListes->contains($articleListe)) {
+            $this->articleListes->add($articleListe);
+            $articleListe->setArticle($this);
+        }
+
+        return $this;
+    }
+
+    public function removeArticleListe(ArticleListe $articleListe): static
+    {
+        if ($this->articleListes->removeElement($articleListe)) {
+            if ($articleListe->getArticle() === $this) {
+                $articleListe->setArticle(null);
+            }
+        }
+
+        return $this;
+    }
    
 }

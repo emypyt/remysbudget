@@ -18,30 +18,27 @@ final class ListecoursesController extends AbstractController
     public function index(ListecoursesRepository $listecoursesRepository): Response
     {
         return $this->render('listecourses/index.html.twig', [
-            'listecourses' => $listecoursesRepository->findAll(),
-        ]);
+        'listecourses' => $listecoursesRepository->findBy([], ['id' => 'DESC']),
+    ]);
     }
 
     #[Route('/new', name: 'app_listecourses_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $listecourse = new Listecourses();
-        $form = $this->createForm(ListecoursesType::class, $listecourse);
-        $form->handleRequest($request);
+        $nom = $request->request->get('nom');
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        if ($nom) {
+            $listecourse->setNom($nom);
+
             $entityManager->persist($listecourse);
             $entityManager->flush();
-
-            return $this->redirectToRoute('app_listecourses_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('listecourses/new.html.twig', [
-            'listecourse' => $listecourse,
-            'form' => $form,
-        ]);
+        return $this->redirectToRoute('app_listecourses_index');
     }
 
+    //pas utile, on utilise seulement le edit
     #[Route('/{id}', name: 'app_listecourses_show', methods: ['GET'])]
     public function show(Listecourses $listecourse): Response
     {
@@ -71,7 +68,7 @@ final class ListecoursesController extends AbstractController
     #[Route('/{id}', name: 'app_listecourses_delete', methods: ['POST'])]
     public function delete(Request $request, Listecourses $listecourse, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$listecourse->getId(), $request->getPayload()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $listecourse->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($listecourse);
             $entityManager->flush();
         }

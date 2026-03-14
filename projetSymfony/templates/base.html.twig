@@ -10,7 +10,7 @@
 
         <link rel="stylesheet" href="{{ asset('styles/header.css') }}">
 
-        {% if app.request.attributes.get('_route') in ['app_listecourses_index', 'app_listecourses_new', 'app_listecourses_show', 'app_listecourses_edit', 'app_listecourses_delete'] %}
+        {% if app.request.attributes.get('_route') in ['app_listecourses_index', 'app_listecourses_new', 'app_listecourses_edit', 'app_listecourses_delete'] %}
             <link rel="stylesheet" href="{{ asset('styles/liste.css') }}">
         {% endif %}
 

@@ -13,19 +13,31 @@
         <h2>Nouvelle liste</h2>
 
         <div class="contenu">
-            <input>
-            <a href="{{ path('app_listecourses_new') }}">Create new</a>
-        </div>
+    <form action="{{ path('app_listecourses_new') }}" method="post">
+        <input type="text" name="nom" placeholder="Nom de la liste" required>
+        <button type="submit" class="ajout">+ Ajouter une liste</button>
+    </form>
+</div>
     </div>
 
 
         {% for listecourse in listecourses %}
         <div class="liste">
                 <h2>{{ listecourse.nom }}</h2>
-                <!--rajouter les articles à afficher-->
+                {% for produit in listecourse.articleListes %}
+    <div class="produit">
+        <p>{{ produit.article.nom }}</p>
+        <p>Quantité : {{ produit.quantite }}</p>
+        <p>Acheté : {{ produit.achete ? 'Oui' : 'Non' }}</p>
+        <img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
+    </div>
+{% else %}
+    <p>Cette liste n'a pas encore d'article</p>
+{% endfor %}
                 <p>
-                    <a href="{{ path('app_listecourses_show', {'id': listecourse.id}) }}">Voir plus</a>
-                    <a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">Modifier</a>
+
+
+                    <a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">Consulter</a>
                 </p>
                 </div>
         

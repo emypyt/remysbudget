@@ -1,11 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Listecourses{% endblock %}
+{% block title %}Nouvelle liste{% endblock %}
 
 {% block body %}
-    <h1>Create new Listecourses</h1>
+<a href="{{ path('app_listecourses_index') }}" class="x">x</a>
+    <h1>Créer une nouvelle liste</h1>
 
     {{ include('listecourses/_form.html.twig') }}
 
-    <a href="{{ path('app_listecourses_index') }}">back to list</a>
+    
 {% endblock %}

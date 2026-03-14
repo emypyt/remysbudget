@@ -24,9 +24,13 @@ class Listecourses
     #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'listes')]
     private Collection $users;
 
+    #[ORM\OneToMany(mappedBy: 'liste', targetEntity: ArticleListe::class, orphanRemoval: true)]
+    private Collection $articleListes;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
+        $this->articleListes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -68,6 +72,32 @@ class Listecourses
     {
         if ($this->users->removeElement($user)) {
             $user->removeListe($this);
+        }
+
+        return $this;
+    }
+
+    public function getArticleListes(): Collection
+    {
+        return $this->articleListes;
+    }
+
+    public function addArticleListe(ArticleListe $articleListe): static
+    {
+        if (!$this->articleListes->contains($articleListe)) {
+            $this->articleListes->add($articleListe);
+            $articleListe->setListe($this);
+        }
+
+        return $this;
+    }
+
+    public function removeArticleListe(ArticleListe $articleListe): static
+    {
+        if ($this->articleListes->removeElement($articleListe)) {
+            if ($articleListe->getListe() === $this) {
+                $articleListe->setListe(null);
+            }
         }
 
         return $this;

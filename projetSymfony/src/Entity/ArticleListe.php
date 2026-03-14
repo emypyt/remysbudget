@@ -13,11 +13,11 @@ class ArticleListe
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\ManyToOne(inversedBy: 'articleListes')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Article $article = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\ManyToOne(inversedBy: 'articleListes')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Listecourses $liste = null;
 
@@ -37,7 +37,7 @@ class ArticleListe
         return $this->article;
     }
 
-    public function setArticle(Article $article): static
+    public function setArticle(?Article $article): static
     {
         $this->article = $article;
 
@@ -49,7 +49,7 @@ class ArticleListe
         return $this->liste;
     }
 
-    public function setListe(Listecourses $liste): static
+    public function setListe(?Listecourses $liste): static
     {
         $this->liste = $liste;
 
