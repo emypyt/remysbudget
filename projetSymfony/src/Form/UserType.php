@@ -8,6 +8,7 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 
 class UserType extends AbstractType
 {
@@ -15,14 +16,15 @@ class UserType extends AbstractType
     {
         $builder
             ->add('pseudo')
-            ->add('roles')
-            ->add('password')
             ->add('email')
-            ->add('listes', EntityType::class, [
-                'class' => Listecourses::class,
-                'choice_label' => 'id',
-                'multiple' => true,
+            ->add('password', PasswordType::class, [
+                'mapped' => false,      // ne modifie pas automatiquement l'entité
+                'required' => false,    // champ optionnel
+                'attr' => [
+                    'placeholder' => 'Nouveau mot de passe'
+                ]
             ])
+
         ;
     }
 

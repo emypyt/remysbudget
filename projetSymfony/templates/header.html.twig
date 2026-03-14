@@ -3,7 +3,9 @@
     <img src="{{asset('img/stonks.png') }}" alt="logo_remy">
     <h1>Rémy's Budget</h1>
     <div id="LogInfo">
-        <span><strong>{{ app.user.userIdentifier }}</strong></span>
-        <i class="fa-regular fa-user"> </i>
+        <a href="{{ path('app_user_edit', {'id': app.user.id}) }}" class="user">
+				{{ app.user.pseudo }}
+			<i class="fa-regular fa-user"></i>
+		</a>
     </div>
 </header>

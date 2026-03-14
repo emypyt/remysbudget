@@ -18,8 +18,8 @@ final class ListecoursesController extends AbstractController
     public function index(ListecoursesRepository $listecoursesRepository): Response
     {
         return $this->render('listecourses/index.html.twig', [
-        'listecourses' => $listecoursesRepository->findBy([], ['id' => 'DESC']),
-    ]);
+            'listecourses' => $listecoursesRepository->findBy([], ['id' => 'DESC']),
+        ]);
     }
 
     #[Route('/new', name: 'app_listecourses_new', methods: ['GET', 'POST'])]

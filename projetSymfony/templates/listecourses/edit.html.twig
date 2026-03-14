@@ -3,34 +3,36 @@
 {% block title %}{{ listecourse.nom }}{% endblock %}
 
 {% block body %}
-<div class="jsp jsp2">
+	<div class="jsp jsp2">
 
-<div class="entete">
-<a href="{{ path('app_listecourses_index') }}" class="x">x</a>
-    <h1 class="titre">{{ listecourse.nom }}</h1>
-    <a href="" class="share"><img src="{{ asset('img/envoyer.png') }}"> Partager la liste</a>
-</div>
-
-   
-{% for produit in listecourse.articleListes %}
-    <div class="produit">
-        <p>{{ produit.article.nom }}</p>
-        <p>Quantité : {{ produit.quantite }}</p>
-        <p>Acheté : {{ produit.achete ? 'Oui' : 'Non' }}</p>
-        <img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
-    </div>
-{% else %}
-    <p>Cette liste est vide !</p>
-    <button>Parcourir les articles</button>
-{% endfor %}
-
-    
-
-    {{ include('listecourses/_delete_form.html.twig') }}
+		<div class="entete">
+			<a href="{{ path('app_listecourses_index') }}" class="x">x</a>
+			<h1 class="titre">{{ listecourse.nom }}</h1>
+			<a href="" class="share"><img src="{{ asset('img/envoyer.png') }}">
+				Partager la liste</a>
+		</div>
 
 
-     {{ include('listecourses/_form.html.twig', {'button_label': 'Update'}) }}
+		{% for produit in listecourse.articleListes %}
+			<div class="produit">
+				<p>{{ produit.article.nom }}</p>
+				<p>Quantité :
+					{{ produit.quantite }}</p>
+				<p>Acheté :
+					{{ produit.achete ? 'Oui' : 'Non' }}</p>
+				<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
+			</div>
+		{% else %}
+			<p>Cette liste est vide !</p>
+			<button>Parcourir les articles</button>
+		{% endfor %}
 
 
-    </div>
+		{{ include('listecourses/_delete_form.html.twig') }}
+
+
+		{{ include('listecourses/_form.html.twig', {'button_label': 'Update'}) }}
+
+
+	</div>
 {% endblock %}

@@ -56,7 +56,7 @@ h2 {
     margin: 3%;
 }
 
-a:not(.x), .ajout{
+a:not(.x):not(.user), .ajout{
     background-color: var(--bleufonce);
     color: white;
     width: 80%;
@@ -65,7 +65,7 @@ a:not(.x), .ajout{
     text-decoration: none;
     text-align: center;
 }
-a:hover:not(.x), .ajout:hover{
+a:hover:not(.x):not(.user), .ajout:hover{
     background-color: #95A4D3;
 }
 
