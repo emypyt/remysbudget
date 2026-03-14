@@ -41,7 +41,7 @@
 		{% for article in articles %}
 			<div class="produit">
 				<p>{{ article.nom }}</p>
-				<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}">
+				<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}" style="max-width:100px; max-height:100px;">
 				<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">Ajouter à la liste</a>
 			</div>
 		{% else %}
