@@ -3,8 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Listecourses;
+use App\Entity\ArticleListe;
 use App\Form\ListecoursesType;
 use App\Repository\ListecoursesRepository;
+use App\Repository\ArticleRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -48,7 +50,7 @@ final class ListecoursesController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_listecourses_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Listecourses $listecourse, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Listecourses $listecourse, ArticleRepository $articleRepository, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(ListecoursesType::class, $listecourse);
         $form->handleRequest($request);
@@ -62,6 +64,7 @@ final class ListecoursesController extends AbstractController
         return $this->render('listecourses/edit.html.twig', [
             'listecourse' => $listecourse,
             'form' => $form,
+            'articles' => $articleRepository->findAll(),
         ]);
     }
 
@@ -74,5 +77,25 @@ final class ListecoursesController extends AbstractController
         }
 
         return $this->redirectToRoute('app_listecourses_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/{listeId}/add/{articleId}', name: 'app_listecourses_add_article')]
+    public function addArticle(int $listeId, int $articleId, ArticleRepository $articleRepository, ListecoursesRepository $listecoursesRepository, EntityManagerInterface $entityManager ): Response 
+    {
+        $liste = $listecoursesRepository->find($listeId);
+        $article = $articleRepository->find($articleId);
+
+        $articleListe = new ArticleListe();
+        $articleListe->setListe($liste);
+        $articleListe->setArticle($article);
+        $articleListe->setQuantite(1);
+        $articleListe->setAchete(false);
+
+        $entityManager->persist($articleListe);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_listecourses_edit', [
+            'id' => $listeId
+        ]);
     }
 }

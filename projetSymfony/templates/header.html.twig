@@ -1,11 +1,14 @@
 <header>
-
-    <img src="{{asset('img/stonks.png') }}" alt="logo_remy">
-    <h1>Rémy's Budget</h1>
-    <div id="LogInfo">
-        <a href="{{ path('app_user_edit', {'id': app.user.id}) }}" class="user">
-				{{ app.user.pseudo }}
-			<i class="fa-regular fa-user"></i>
+    <a href="{{ path('app_listecourses_index') }}" class="user">
+      <img src="{{asset('img/stonks.png') }}" alt="logo_remy">
 		</a>
+    <a href="{{ path('app_listecourses_index') }}" class="user">
+			  <h1>Rémy's Budget</h1>
+		</a>
+    <div id="LogInfo">
+      <a href="{{ path('app_user_edit', {'id': app.user.id}) }}" class="user">
+			  {{ app.user.pseudo }}
+			  <i class="fa-regular fa-user"></i>
+		  </a>
     </div>
 </header>
