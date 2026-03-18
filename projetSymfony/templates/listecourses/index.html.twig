@@ -32,7 +32,7 @@
 								{{ produit.quantite }}</p>
 							<p>Acheté :
 								{{ produit.achete ? 'Oui' : 'Non' }}</p>
-							<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
+							<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}" style="max-width:100px; max-height:100px;">
 						</div>
 					{% else %}
 						<p>Cette liste n'a pas encore d'article</p>

@@ -7,6 +7,7 @@ use App\Entity\ArticleListe;
 use App\Form\ListecoursesType;
 use App\Repository\ListecoursesRepository;
 use App\Repository\ArticleRepository;
+use App\Repository\CategorieRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -50,7 +51,7 @@ final class ListecoursesController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_listecourses_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Listecourses $listecourse, ArticleRepository $articleRepository, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Listecourses $listecourse, CategorieRepository $categorieRepository, ArticleRepository $articleRepository, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(ListecoursesType::class, $listecourse);
         $form->handleRequest($request);
@@ -61,10 +62,28 @@ final class ListecoursesController extends AbstractController
             return $this->redirectToRoute('app_listecourses_index', [], Response::HTTP_SEE_OTHER);
         }
 
+        $categorieId = $request->query->get('categorie');
+
+        //pour faire le lien avec la table article_categorie
+        $qb = $articleRepository->createQueryBuilder('a');
+        if ($categorieId) { //si une catégorie est sélectionnée, on filtre les articles en fonction de cette catégorie
+            $qb->join('a.categories', 'c') // 'categories' = propriété ManyToMany dans Article
+            ->andWhere('c.id = :catId')
+            ->setParameter('catId', $categorieId);
+        }
+
+        $articles = $qb->getQuery()->getResult();
+
+        $ArticlesRecommandes = $articleRepository->findBy([], ['id' => 'DESC'], 5); //5 plus recents articles
+        $categories = $categorieRepository->findAll();
+
         return $this->render('listecourses/edit.html.twig', [
             'listecourse' => $listecourse,
             'form' => $form,
-            'articles' => $articleRepository->findAll(),
+            'articles' => $articles,
+            'ArticlesRecommandes' => $ArticlesRecommandes,
+            'categories' => $categories,
+            'CategorieSelectionnee' => $categorieId,
         ]);
     }
 

@@ -80,6 +80,7 @@ final class UserController extends AbstractController
     public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
         //j'arrive pas à changer le label sur le bouton jvais mourir
+        //jai trouvé hehe
         if ($this->isCsrfTokenValid('Supprimer mon compte' . $user->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($user);
             $entityManager->flush();
