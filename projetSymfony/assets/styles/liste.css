@@ -120,3 +120,41 @@ button:not(.btn):not(.ajout) {
     border: none;  
     padding: 10px;  
 }
+
+.total {
+    display: flex;
+    justify-content: space-around;
+}
+
+.quantite {
+    display: flex;
+}
+
+
+
+
+.produit {
+    display : flex;
+    border: solid 3px #828282;
+    border-radius: 15px;
+    align-items: center;
+    background-color: white;
+    margin: 10px;
+}
+
+.part {
+    display: flex;
+    flex-direction: column;
+    min-width: 300px;
+    text-align: left;
+}
+
+.date {
+    font-size: large;
+    color: #828282;
+}
+
+.produit img {
+    width: auto;
+    height: 80px;
+}

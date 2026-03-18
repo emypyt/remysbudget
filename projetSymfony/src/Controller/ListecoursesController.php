@@ -68,8 +68,8 @@ final class ListecoursesController extends AbstractController
         $qb = $articleRepository->createQueryBuilder('a');
         if ($categorieId) { //si une catégorie est sélectionnée, on filtre les articles en fonction de cette catégorie
             $qb->join('a.categories', 'c') // 'categories' = propriété ManyToMany dans Article
-            ->andWhere('c.id = :catId')
-            ->setParameter('catId', $categorieId);
+                ->andWhere('c.id = :catId')
+                ->setParameter('catId', $categorieId);
         }
 
         $articles = $qb->getQuery()->getResult();
@@ -99,7 +99,7 @@ final class ListecoursesController extends AbstractController
     }
 
     #[Route('/{listeId}/add/{articleId}', name: 'app_listecourses_add_article')]
-    public function addArticle(int $listeId, int $articleId, ArticleRepository $articleRepository, ListecoursesRepository $listecoursesRepository, EntityManagerInterface $entityManager ): Response 
+    public function addArticle(int $listeId, int $articleId, ArticleRepository $articleRepository, ListecoursesRepository $listecoursesRepository, EntityManagerInterface $entityManager): Response
     {
         $liste = $listecoursesRepository->find($listeId);
         $article = $articleRepository->find($articleId);
@@ -129,5 +129,26 @@ final class ListecoursesController extends AbstractController
         return $this->redirectToRoute('app_listecourses_edit', [
             'id' => $listeId
         ]);
+    }
+
+    #[Route('/article-liste/{id}/quantite', name: 'app_article_liste_update_quantite', methods: ['POST'])]
+    public function updateQuantite(Request $request, ArticleListe $articleListe, EntityManagerInterface $em): Response
+    {
+        $quantite = $request->request->get('quantite');
+
+        $articleListe->setQuantite((int)$quantite);
+        $em->flush();
+
+        return $this->redirect($request->headers->get('referer'));
+    }
+
+    #[Route('/article-liste/{id}/toggle', name: 'app_article_liste_toggle', methods: ['POST'])]
+    public function toggleAchete(ArticleListe $articleListe, EntityManagerInterface $em, Request $request): Response
+    {
+        $articleListe->setAchete(!$articleListe->isAchete());
+
+        $em->flush();
+
+        return $this->redirect($request->headers->get('referer'));
     }
 }

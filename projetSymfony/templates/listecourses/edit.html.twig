@@ -1,86 +1,149 @@
-	{% extends 'base.html.twig' %}
+{% extends 'base.html.twig' %}
 
-	{% block title %}{{ listecourse.nom }}{% endblock %}
+{% block title %}
+	{{ listecourse.nom }}
+{% endblock %}
 
-	{% block body %}
-		<div class="jsp jsp2">
+{% block body %}
+	<div class="jsp jsp2">
 
-			<div class="entete">
-				<a href="{{ path('app_listecourses_index') }}" class="x">x</a>
-				<h1 class="titre">{{ listecourse.nom }}</h1>
-				<a href="" class="share"><img src="{{ asset('img/envoyer.png') }}">Partager la liste</a>
+		<div class="entete">
+			<a href="{{ path('app_listecourses_index') }}" class="x">x</a>
+			<h1 class="titre">{{ listecourse.nom }}</h1>
+			<a href="" class="share"><img src="{{ asset('img/envoyer.png') }}">Partager la liste</a>
+		</div>
+
+		{% set totalArticles = 0 %}
+		{% set totalPrix = 0 %}
+		{% for produit in listecourse.articleListes %}
+			<div class="produit">
+
+				{{ include('article/_delete_form.html.twig', { article: produit.article }) }}
+				<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
+
+				<div class="part">
+					<p>{{ produit.article.nom }}</p>
+					<p>Date du dernier achat</p>
+					<p class="date">17/01/2026  19:26:27</p>
+				</div>
+
+				<div class="part">
+					<label class="quantite">Quantité :
+						<form method="post" action="{{ path('app_article_liste_update_quantite', {id: produit.id}) }}">
+							<select name="quantite" onchange="this.form.submit()">
+								{% for i in 1..10 %}
+									<option value="{{ i }}" {% if i == produit.quantite %} selected {% endif %}>
+										{{ i }}
+									</option>
+								{% endfor %}
+							</select>
+						</form>
+					</label>
+					<p>Prix :
+					</p>
+				</div>
+
+
+				<div class="part">
+					<p>Total :
+						{{ produit.quantite * 1 }}
+						<!--à multiplier avec le prix-->
+					</p>
+
+					<form method="post" action="{{ path('app_article_liste_toggle', {id: produit.id}) }}">
+						<button type="submit" class="btn-achete">
+							{% if produit.achete %}
+								Acheté
+							{% else %}
+								Acheter l'article
+							{% endif %}
+						</button>
+					</form>
+				</div>
+				{% set totalArticles = totalArticles + produit.quantite %}
+				{% set totalPrix = totalPrix + (produit.quantite * 1) %}
 			</div>
 
-
-			{% for produit in listecourse.articleListes %}
-				<div class="produit">
-					<p>{{ produit.article.nom }}</p>
-					<p>Quantité :
-						{{ produit.quantite }}</p>
-					<p>Acheté :
-						{{ produit.achete ? 'Oui' : 'Non' }}</p>
-					<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
-				</div>
-			{% else %}
-				<p>Cette liste est vide !</p>
-				<button onclick="document.getElementById('sectionArticles').scrollIntoView({ behavior: 'smooth' });">Parcourir les articles</button>
-			{% endfor %}
-			
+		{% else %}
+			<p>Cette liste est vide !</p>
+			<button onclick="document.getElementById('sectionArticles').scrollIntoView({ behavior: 'smooth' });">Parcourir les articles</button>
+		{% endfor %}
 
 
-			{{ include('listecourses/_delete_form.html.twig') }}
-
-
-			{{ include('listecourses/_form.html.twig', {'button_label': 'Update'}) }}
-
-
+		<div class="total">
+			<p>Articles :
+				{{ totalArticles }}</p>
+			<p>Total :
+				{{ totalPrix }}
+				€</p>
 		</div>
-		<h2>Recommandations</h2>
 
-		<div class="recommandations">
-			{% for article in ArticlesRecommandes %}
-				<div class="produit">
+
+		{{ include('listecourses/_delete_form.html.twig') }}
+
+
+		{{ include('listecourses/_form.html.twig', {'button_label': 'Update'}) }}
+
+
+	</div>
+	<h2>Recommandations</h2>
+
+	<div class="recommandations">
+		{% for article in ArticlesRecommandes %}
+			<div class="produit">
+
+				<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}" style="max-width:100px; max-height:100px;">
+
+				<div class="part">
 					<p>{{ article.nom }}</p>
-					<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}" style="max-width:100px; max-height:100px;">
-					<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">Ajouter à la liste</a>
+					<p>Date du dernier achat</p>
+					<p>17/01/2026  19:26:27</p>
 				</div>
-			{% else %}
-				<p>Aucune recommandation disponible.</p>
-			{% endfor %}
-		</div>
 
-		<div id="sectionArticles" class="articles-liste">
-			<h2>Articles</h2>
+				<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">Ajouter à la liste</a>
+			</div>
 
-			<!-- choix categorie -->
-			<form method="get">
-				<label for="categorie">Filtrer par catégorie :</label>
-				<select name="categorie" id="categorie" onchange="this.form.submit()">
-					<option value="">Toutes</option>
-					{% for cat in categories %}
-						<option value="{{ cat.id }}" {% if cat.id == CategorieSelectionnee %}selected{% endif %}>
-							{{ cat.nom }}
-						</option>
-					{% endfor %}
-				</select>
-			</form>
-			
-			{# affichage articles #}
-			{% for article in articles %}
-				<div class="produit">
+		{% else %}
+			<p>Aucune recommandation disponible.</p>
+		{% endfor %}
+	</div>
+
+	<div id="sectionArticles" class="articles-liste">
+		<h2>Articles</h2>
+
+		<!-- choix categorie -->
+		<form method="get">
+			<label for="categorie">Filtrer par catégorie :</label>
+			<select name="categorie" id="categorie" onchange="this.form.submit()">
+				<option value="">Toutes</option>
+				{% for cat in categories %}
+					<option value="{{ cat.id }}" {% if cat.id == CategorieSelectionnee %} selected {% endif %}>
+						{{ cat.nom }}
+					</option>
+				{% endfor %}
+			</select>
+		</form>
+
+		{# affichage articles #}
+		{% for article in articles %}
+			<div class="produit">
+				<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}" style="max-width:100px; max-height:100px;">
+				<div class="part">
 					<p>{{ article.nom }}</p>
-					<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}" style="max-width:100px; max-height:100px;">
-					{# <p>Prix : {{ article.prix }}€</p> #}
-					<p>Prix : ya pas€</p>
-					<p>Quantité : 1</p>
-					<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">
-						Ajouter à la liste
-					</a>
+					<p>Date du dernier achat</p>
+					<p>17/01/2026  19:26:27</p>
 				</div>
-			{% else %}
-				<p>Aucun article disponible.</p>
-			{% endfor %}
 
-			<h2>Recettes (à venir ...)</h2>
-		</div>
-	{% endblock %}
+				{# <p>Prix : {{ article.prix }}€</p> #}
+				<p>Prix : ya pas€</p>
+				<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">
+					Ajouter à la liste
+				</a>
+			</div>
+		{% else %}
+			<p>Aucun article disponible.</p>
+		{% endfor %}
+
+		<h2>Recettes (à venir ...)</h2>
+	</div>
+{% endblock %}
