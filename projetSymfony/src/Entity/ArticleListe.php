@@ -6,6 +6,14 @@ use App\Repository\ArticleListeRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ArticleListeRepository::class)]
+#[ORM\Table(
+    uniqueConstraints: [
+        new ORM\UniqueConstraint(
+            name: "unique_article_par_liste",
+            columns: ["article_id", "liste_id"]
+        )
+    ]
+)]
 class ArticleListe
 {
     #[ORM\Id]

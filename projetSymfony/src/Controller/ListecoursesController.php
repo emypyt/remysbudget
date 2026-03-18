@@ -104,13 +104,26 @@ final class ListecoursesController extends AbstractController
         $liste = $listecoursesRepository->find($listeId);
         $article = $articleRepository->find($articleId);
 
-        $articleListe = new ArticleListe();
-        $articleListe->setListe($liste);
-        $articleListe->setArticle($article);
-        $articleListe->setQuantite(1);
-        $articleListe->setAchete(false);
+        $articleListe = $entityManager->getRepository(ArticleListe::class)
+            ->findOneBy([
+                'article' => $article,
+                'liste' => $liste
+            ]);
 
-        $entityManager->persist($articleListe);
+        if ($articleListe) {
+            // article deja dans la liste
+            $articleListe->setQuantite($articleListe->getQuantite() + 1);
+        } else {
+            // pas encore dans la liste
+            $articleListe = new ArticleListe();
+            $articleListe->setListe($liste);
+            $articleListe->setArticle($article);
+            $articleListe->setQuantite(1);
+            $articleListe->setAchete(false);
+
+            $entityManager->persist($articleListe);
+        }
+
         $entityManager->flush();
 
         return $this->redirectToRoute('app_listecourses_edit', [
