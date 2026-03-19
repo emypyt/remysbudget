@@ -19,6 +19,10 @@
 				<link rel="stylesheet" href="{{ asset('styles/liste.css') }}">
 			{% endif %}
 
+			{% if app.request.attributes.get('_route') in ['app_admin'] %}
+				<link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+			{% endif %}
+
 			<link rel="stylesheet" href="{{ asset('styles/header.css') }}">
 
 			<link rel="stylesheet" href="{{ asset('styles/app.css') }}">
@@ -30,11 +34,6 @@
 			<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 		{% endblock %}
 
-		{% block javascripts %}
-			{% block importmap %}
-				{{ importmap('app') }}
-			{% endblock %}
-		{% endblock %}
 	</head>
 	<body>
 
@@ -45,5 +44,14 @@
 		{% endblock %}
 
 		{% block body %}{% endblock %}
+
+		{% block javascripts %}
+			{% if app.request.attributes.get('_route') == 'app_admin' %}
+				<script src="{{ asset('admin.js') }}"></script>
+			{% endif %}
+
+			{{ importmap('app') }}
+		{% endblock %}
+		
 	</body>
 </html>
