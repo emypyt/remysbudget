@@ -7,3 +7,11 @@ body {
     margin: 0px;
     font-family: lexend;
 }
+
+.btnPoubelle{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size: 20px;
+    color: black;
+}
