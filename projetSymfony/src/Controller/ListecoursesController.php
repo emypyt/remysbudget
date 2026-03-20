@@ -45,7 +45,6 @@ final class ListecoursesController extends AbstractController
         ]);
     }
 
-    //pas utile, on utilise seulement le edit
     #[Route('/{id}', name: 'app_listecourses_show', methods: ['GET'])]
     public function show(Listecourses $listecourse): Response
     {
