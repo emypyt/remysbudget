@@ -27,7 +27,7 @@
 			</form>
 
 			<h1 class="titre">{{ listecourse.nom }}</h1>
-			<a href="" class="share"><i class="fa-regular fa-paper-plane"></i>Partager la liste</a>
+			<a href="{{ path('app_listecourses_partager', {id: listecourse.id}) }}" class="share"><i class="fa-regular fa-paper-plane"></i>Partager la liste</a>
 		</div>
 
 		{% set totalArticles = 0 %}

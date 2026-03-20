@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\MagasinRepository;
 use App\Repository\ArticleMagasinRepository;
+use App\Repository\UserRepository;
 
 #[Route('/listecourses')]
 final class ListecoursesController extends AbstractController
@@ -182,5 +183,38 @@ final class ListecoursesController extends AbstractController
         $em->flush();
 
         return $this->redirect($request->headers->get('referer'));
+    }
+    #[Route('/{id}/partager', name: 'app_listecourses_partager', methods: ['GET', 'POST'])]
+    public function partager(
+        Request $request,
+        Listecourses $listecourse,
+        EntityManagerInterface $entityManager,
+        UserRepository $userRepository
+    ): Response {
+        if (!$listecourse->getUsers()->contains($this->getUser())) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if ($request->isMethod('POST')) {
+            $email = $request->request->get('email');
+            $user = $userRepository->findOneBy(['email' => $email]);
+
+            if (!$user) {
+                $this->addFlash('error', 'Utilisateur introuvable.');
+            } else {
+                $listecourse->addUser($user);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Liste partagée avec succès.');
+
+                return $this->redirectToRoute('app_listecourses_edit', [
+                    'id' => $listecourse->getId()
+                ]);
+            }
+        }
+
+        return $this->render('listecourses/partager.html.twig', [
+            'listecourse' => $listecourse,
+        ]);
     }
 }
