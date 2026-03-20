@@ -102,7 +102,7 @@ a:hover:not(.x):not(.user), .ajout:hover{
     width:30px;
 }
 
-button:not(.btn):not(.ajout) {
+button:not(.btn):not(.ajout):not(.btnPoubelle) {
     background-color: #95A4D3;
     color: white;
     font-weight: bold;

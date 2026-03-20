@@ -5,9 +5,8 @@
 {% block body %}
     <h1>Edit Magasin</h1>
 
-    {{ include('magasin/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_magasin_index') }}">back to list</a>
+    {{ include('magasin/_form.html.twig', {'button_label': 'Sauvegarder'}) }}
 
     {{ include('magasin/_delete_form.html.twig') }}
+    <a href="{{ path('app_admin') }}">retour au tableau de bord</a>
 {% endblock %}

@@ -1,4 +1,4 @@
 <form method="post" action="{{ path('app_listecourses_delete', {'id': listecourse.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette liste ?');">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ listecourse.id) }}">
-    <button class="btn"><img src="{{ asset('img/supprimer.png') }}"></button>
+    <button class="btnPoubelle"><i class="fa-solid fa-trash"></i></button>
 </form>
