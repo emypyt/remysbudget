@@ -102,7 +102,7 @@ a:hover:not(.x):not(.user), .ajout:hover{
     width:30px;
 }
 
-button:not(.btn):not(.ajout):not(.btnPoubelle) {
+button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.boutonRecettes) {
     background-color: #95A4D3;
     color: white;
     font-weight: bold;
@@ -131,8 +131,6 @@ button:not(.btn):not(.ajout):not(.btnPoubelle) {
 }
 
 
-
-
 .produit {
     display : flex;
     border: solid 3px #828282;
@@ -158,3 +156,32 @@ button:not(.btn):not(.ajout):not(.btnPoubelle) {
     width: auto;
     height: 80px;
 }
+
+#sectionArticles{
+    border: 8px solid #FFE02D;
+    border-radius: 0px 0px 30px 30px;
+    padding-top: 10px;
+}
+
+.boutonAjoutArticle, .boutonRecettes {
+    flex: 1;
+    padding: 12px 24px;
+    border: 3px solid #FFE02D;  
+    border-radius: 12px 12px 0px 0px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: #FFE02D;
+    transition: background 0.2s, color 0.2s;
+    margin-bottom: -3px;
+    padding-bottom: 15px;
+}
+
+
+.boutonAjoutArticle.actif, .boutonRecettes.actif {
+    background: #FFE02D; 
+    color: white;
+    font-weight: 700;
+}
+

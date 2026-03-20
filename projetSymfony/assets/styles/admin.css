@@ -52,11 +52,6 @@
     min-height: 160px;
 }
 
-.partieArticles.active,
-.partieCategories.active,
-.partieMagasins.active {
-    display: block;
-}
 
 .partieArticles h2,
 .partieCategories h2,
