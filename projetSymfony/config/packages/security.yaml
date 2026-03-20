@@ -43,6 +43,10 @@ security:
         - { path: ^/choose-pseudo, roles: PUBLIC_ACCESS }
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/, roles: ROLE_USER }
+<<<<<<< HEAD
+=======
+        
+>>>>>>> e4309b0b6c773d853ca1fb8984613a7ea3599adb
 
 
 when@test:

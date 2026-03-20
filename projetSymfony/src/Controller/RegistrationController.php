@@ -31,6 +31,11 @@ class RegistrationController extends AbstractController
             $user->setPassword(
                 $userPasswordHasher->hashPassword($user, $plainPassword)
             );
+            if ($user->getEmail() === 'minh@ad.fr') {
+                $user->setRoles(['ROLE_ADMIN']);
+            } else {
+                $user->setRoles(['ROLE_USER']);
+            }
 
             $entityManager->persist($user);
             $entityManager->flush();
@@ -68,5 +73,3 @@ class RegistrationController extends AbstractController
         ]);
     }
 }
-
-

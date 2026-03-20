@@ -5,4 +5,11 @@
     <input type="email" name="email" id="email" required>
 
     <button type="submit">Partager</button>
+
+    {% if error is defined %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+{% endif %}
+
 </form>
