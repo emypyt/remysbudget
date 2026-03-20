@@ -138,6 +138,7 @@ button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.bou
     align-items: center;
     background-color: white;
     margin: 10px;
+    justify-content: space-around;
 }
 
 .part {
