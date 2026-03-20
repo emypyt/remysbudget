@@ -60,7 +60,7 @@ class RegistrationController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_article_index');
+            return $this->redirectToRoute('app_listecourses_index');
         }
 
         return $this->render('registration/choose_pseudo.html.twig', [
