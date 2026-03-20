@@ -5,6 +5,9 @@ namespace App\Repository;
 use App\Entity\ArticleMagasin;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use App\Entity\Article;
+use App\Entity\Magasin;
+
 
 /**
  * @extends ServiceEntityRepository<ArticleMagasin>
@@ -40,4 +43,15 @@ class ArticleMagasinRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+public function findOneByArticleAndMagasin(Article $article, Magasin $magasin): ?ArticleMagasin
+{
+    return $this->createQueryBuilder('am')
+        ->andWhere('am.article = :article')
+        ->andWhere('am.magasin = :magasin')
+        ->setParameter('article', $article)
+        ->setParameter('magasin', $magasin)
+        ->getQuery()
+        ->getOneOrNullResult();
+}
 }

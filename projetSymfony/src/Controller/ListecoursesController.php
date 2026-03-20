@@ -13,6 +13,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\MagasinRepository;
+use App\Repository\ArticleMagasinRepository;
 
 #[Route('/listecourses')]
 final class ListecoursesController extends AbstractController
@@ -51,8 +53,15 @@ final class ListecoursesController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_listecourses_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Listecourses $listecourse, CategorieRepository $categorieRepository, ArticleRepository $articleRepository, EntityManagerInterface $entityManager): Response
-    {
+    public function edit(
+        Request $request,
+        Listecourses $listecourse,
+        CategorieRepository $categorieRepository,
+        ArticleRepository $articleRepository,
+        MagasinRepository $magasinRepository,
+        ArticleMagasinRepository $articleMagasinRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
         $form = $this->createForm(ListecoursesType::class, $listecourse);
         $form->handleRequest($request);
 
@@ -63,6 +72,7 @@ final class ListecoursesController extends AbstractController
         }
 
         $categorieId = $request->query->get('categorie');
+        $magasinId = $request->query->get('magasin');
 
         //pour faire le lien avec la table article_categorie
         $qb = $articleRepository->createQueryBuilder('a');
@@ -76,6 +86,22 @@ final class ListecoursesController extends AbstractController
 
         $ArticlesRecommandes = $articleRepository->findBy([], ['id' => 'DESC'], 5); //5 plus recents articles
         $categories = $categorieRepository->findAll();
+        $magasins = $magasinRepository->findAll();
+
+        $prixArticles = [];
+        $magasinSelectionne = null;
+
+        if ($magasinId) {
+            $magasinSelectionne = $magasinRepository->find($magasinId);
+
+            if ($magasinSelectionne) {
+                foreach ($articles as $article) {
+                    $articleMagasin = $articleMagasinRepository->findOneByArticleAndMagasin($article, $magasinSelectionne);
+
+                    $prixArticles[$article->getId()] = $articleMagasin ? $articleMagasin->getPrix() : null;
+                }
+            }
+        }
 
         return $this->render('listecourses/edit.html.twig', [
             'listecourse' => $listecourse,
@@ -84,6 +110,9 @@ final class ListecoursesController extends AbstractController
             'ArticlesRecommandes' => $ArticlesRecommandes,
             'categories' => $categories,
             'CategorieSelectionnee' => $categorieId,
+            'magasins' => $magasins,
+            'magasinSelectionne' => $magasinSelectionne,
+            'prixArticles' => $prixArticles,
         ]);
     }
 

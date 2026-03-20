@@ -9,12 +9,30 @@
 
 		<div class="entete">
 			<a href="{{ path('app_listecourses_index') }}" class="x">x</a>
+
+			<form method="get">
+				{% if CategorieSelectionnee %}
+					<input type="hidden" name="categorie" value="{{ CategorieSelectionnee }}">
+				{% endif %}
+
+				<label for="magasin">Choisir un magasin :</label>
+				<select name="magasin" id="magasin" onchange="this.form.submit()">
+					<option value="">-- Sélectionner --</option>
+					{% for magasin in magasins %}
+						<option value="{{ magasin.id }}" {% if magasinSelectionne and magasinSelectionne.id == magasin.id %} selected {% endif %}>
+							{{ magasin.nom }}
+						</option>
+					{% endfor %}
+				</select>
+			</form>
+
 			<h1 class="titre">{{ listecourse.nom }}</h1>
 			<a href="" class="share"><img src="{{ asset('img/envoyer.png') }}">Partager la liste</a>
 		</div>
 
 		{% set totalArticles = 0 %}
 		{% set totalPrix = 0 %}
+
 		{% for produit in listecourse.articleListes %}
 			<div class="produit">
 
@@ -24,7 +42,7 @@
 				<div class="part">
 					<p>{{ produit.article.nom }}</p>
 					<p>Date du dernier achat</p>
-					<p class="date">17/01/2026  19:26:27</p>
+					<p class="date">17/01/2026 19:26:27</p>
 				</div>
 
 				<div class="part">
@@ -39,15 +57,29 @@
 							</select>
 						</form>
 					</label>
-					<p>Prix :
+
+					<p>
+						Prix :
+						{% if magasinSelectionne and prixArticles[produit.article.id] is defined and prixArticles[produit.article.id] is not null %}
+							{{ prixArticles[produit.article.id]|number_format(2, ',', ' ') }}
+							€
+						{% elseif magasinSelectionne %}
+							Prix non renseigné
+						{% else %}
+							Sélectionnez un magasin
+						{% endif %}
 					</p>
 				</div>
 
-
 				<div class="part">
-					<p>Total :
-						{{ produit.quantite * 1 }}
-						<!--à multiplier avec le prix-->
+					<p>
+						Total :
+						{% if magasinSelectionne and prixArticles[produit.article.id] is defined and prixArticles[produit.article.id] is not null %}
+							{{ (produit.quantite * prixArticles[produit.article.id])|number_format(2, ',', ' ') }}
+							€
+						{% else %}
+							-
+						{% endif %}
 					</p>
 
 					<form method="post" action="{{ path('app_article_liste_toggle', {id: produit.id}) }}">
@@ -60,10 +92,12 @@
 						</button>
 					</form>
 				</div>
-				{% set totalArticles = totalArticles + produit.quantite %}
-				{% set totalPrix = totalPrix + (produit.quantite * 1) %}
-			</div>
 
+				{% set totalArticles = totalArticles + produit.quantite %}
+				{% if magasinSelectionne and prixArticles[produit.article.id] is defined and prixArticles[produit.article.id] is not null %}
+					{% set totalPrix = totalPrix + (produit.quantite * prixArticles[produit.article.id]) %}
+				{% endif %}
+			</div>
 		{% else %}
 			<p>Cette liste est vide !</p>
 			<button onclick="document.getElementById('sectionArticles').scrollIntoView({ behavior: 'smooth' });">Parcourir les articles</button>
@@ -74,8 +108,15 @@
 			<p>Articles :
 				{{ totalArticles }}</p>
 			<p>Total :
-				{{ totalPrix }}
-				€</p>
+				{% if totalPrix==0 %}
+					-
+
+				{% else  %}
+					{{ totalPrix }}
+					€
+				{% endif %}
+
+			</p>
 		</div>
 
 
@@ -113,6 +154,10 @@
 
 		<!-- choix categorie -->
 		<form method="get">
+			{% if magasinSelectionne %}
+				<input type="hidden" name="magasin" value="{{ magasinSelectionne.id }}">
+			{% endif %}
+
 			<label for="categorie">Filtrer par catégorie :</label>
 			<select name="categorie" id="categorie" onchange="this.form.submit()">
 				<option value="">Toutes</option>
@@ -134,8 +179,18 @@
 					<p>17/01/2026  19:26:27</p>
 				</div>
 
-				{# <p>Prix : {{ article.prix }}€</p> #}
-				<p>Prix : ya pas€</p>
+				<p>
+					Prix :
+					{% if magasinSelectionne and prixArticles[article.id] is defined and prixArticles[article.id] is not null %}
+						{{ prixArticles[article.id]|number_format(2, ',', ' ') }}
+						€
+					{% elseif magasinSelectionne %}
+						Prix non renseigné
+					{% else %}
+						Sélectionnez un magasin
+					{% endif %}
+				</p>
+
 				<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">
 					Ajouter à la liste
 				</a>

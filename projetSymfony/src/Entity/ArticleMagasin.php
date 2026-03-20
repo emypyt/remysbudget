@@ -13,11 +13,11 @@ class ArticleMagasin
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\ManyToOne(inversedBy: 'articleMagasins')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Magasin $magasin = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\ManyToOne(inversedBy: 'articleMagasins')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Article $article = null;
 

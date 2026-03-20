@@ -1,81 +1,104 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Admin - Tableau de bord{% endblock %}
+{% block title %}Admin - Tableau de bord
+{% endblock %}
 
 {% block body %}
-<div class="admin">
-    <div class="stats">
-        <div class="stat">
-            <h3>Nombre d'articles</h3>
-            <p>{{ articles|length }}</p>
-        </div>
-        <div class="stat">
-            <h3>Nombre de catégories</h3>
-            <p>{{ categories|length }}</p>
-        </div>
-        <div class="stat">
-            <h3>Nombre de magasins</h3>
-            <p>{{ magasins|length }}</p>
-        </div>
-    </div>
-
-    <div class="modifications">
-
-        <div class="boutons">
-            <button class="bouton actif" data-tab="articles">Articles</button>
-            <button class="bouton" data-tab="categories">Catégories</button>
-            <button class="bouton" data-tab="magasins">Magasins</button>
-        </div>
-
-        <div class="partieArticles active">
-            <ul>
-                {% for article in articles %}
-                    <li>
-                        {{ article.nom }} 
-                        <a href="{{ path('app_article_edit', {'id': article.id}) }}"><i class="fa-regular fa-pen-to-square"></i></a>
-                        <a href="{{ path('app_article_delete', {'id': article.id}) }}"><i class="fa-solid fa-trash"></i></a>
-
-                    </li>
-                {% else %}
-                    <li>Aucun article pour le moment</li>
-                {% endfor %}
-            </ul>
-            <a href="{{ path('app_article_new') }}"><i class="fa-solid fa-plus"></i></a>
-        </div>
-
-        <div class="partieCategories">
-            <ul>
-                {% for categorie in categories %}
-                    <li>
-                        {{ categorie.nom }}
-                        <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}"><i class="fa-regular fa-pen-to-square"></i></a>
-                        <a href="{{ path('app_categorie_delete', {'id': categorie.id}) }}"><i class="fa-solid fa-trash"></i></a>
-                    </li>
-                {% else %}
-                    <li>Aucune catégorie pour le moment</li>
-                {% endfor %}
-            </ul>
-            <a href="{{ path('app_categorie_new') }}"><i class="fa-solid fa-plus"></i></a>
-        </div>
-
-        <div class="partieMagasins">
-            <ul>
-                {% for magasin in magasins %}
-                    <li>
-                        {{ magasin.nom }}
-                        <a href="{{ path('app_magasin_edit', {'id': magasin.id}) }}"><i class="fa-regular fa-pen-to-square"></i></a>
-                        <a href="{{ path('app_magasin_delete', {'id': magasin.id}) }}"><i class="fa-solid fa-trash"></i></a>
-                    </li>
-                {% else %}
-                    <li>Aucun magasin pour le moment</li>
-                {% endfor %}
-            </ul>
-            <a href="{{ path('app_magasin_new') }}"><i class="fa-solid fa-plus"></i></a>
-        </div>
 
 
-    
-</div>
+	<div class="admin">
+		<div class="stats">
+			<div class="stat">
+				<h3>Nombre d'articles</h3>
+				<p>{{ articles|length }}</p>
+			</div>
+			<div class="stat">
+				<h3>Nombre de catégories</h3>
+				<p>{{ categories|length }}</p>
+			</div>
+			<div class="stat">
+				<h3>Nombre de magasins</h3>
+				<p>{{ magasins|length }}</p>
+			</div>
+		</div>
+
+		<div class="modifications">
+
+			<div class="boutons">
+				<button class="bouton actif" data-tab="articles">Articles</button>
+				<button class="bouton" data-tab="categories">Catégories</button>
+				<button class="bouton" data-tab="magasins">Magasins</button>
+			</div>
+
+			<div class="partieArticles active">
+				<ul>
+					{% for article in articles %}
+						<li>
+							{{ article.nom }}
+							<a href="{{ path('app_article_edit', {'id': article.id}) }}">
+								<i class="fa-regular fa-pen-to-square"></i>
+							</a>
+							<a href="{{ path('app_article_delete', {'id': article.id}) }}">
+								<i class="fa-solid fa-trash"></i>
+							</a>
+							<a href="{{ path('app_article_prix_edit', {id: article.id}) }}">
+								Gérer les prix
+							</a>
+
+						</li>
+					{% else %}
+						<li>Aucun article pour le moment</li>
+					{% endfor %}
+				</ul>
+				<a href="{{ path('app_article_new') }}">
+					<i class="fa-solid fa-plus"></i>
+				</a>
+			</div>
+
+			<div class="partieCategories">
+				<ul>
+					{% for categorie in categories %}
+						<li>
+							{{ categorie.nom }}
+							<a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}">
+								<i class="fa-regular fa-pen-to-square"></i>
+							</a>
+							<a href="{{ path('app_categorie_delete', {'id': categorie.id}) }}">
+								<i class="fa-solid fa-trash"></i>
+							</a>
+						</li>
+					{% else %}
+						<li>Aucune catégorie pour le moment</li>
+					{% endfor %}
+				</ul>
+				<a href="{{ path('app_categorie_new') }}">
+					<i class="fa-solid fa-plus"></i>
+				</a>
+			</div>
+
+			<div class="partieMagasins">
+				<ul>
+					{% for magasin in magasins %}
+						<li>
+							{{ magasin.nom }}
+							<a href="{{ path('app_magasin_edit', {'id': magasin.id}) }}">
+								<i class="fa-regular fa-pen-to-square"></i>
+							</a>
+							<a href="{{ path('app_magasin_delete', {'id': magasin.id}) }}">
+								<i class="fa-solid fa-trash"></i>
+							</a>
+						</li>
+					{% else %}
+						<li>Aucun magasin pour le moment</li>
+					{% endfor %}
+				</ul>
+				<a href="{{ path('app_magasin_new') }}">
+					<i class="fa-solid fa-plus"></i>
+				</a>
+			</div>
 
 
-{% endblock %}
+		</div>
+
+
+	{% endblock %}
