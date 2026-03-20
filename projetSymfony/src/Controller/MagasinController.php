@@ -71,7 +71,7 @@ final class MagasinController extends AbstractController
     #[Route('/{id}', name: 'app_magasin_delete', methods: ['POST'])]
     public function delete(Request $request, Magasin $magasin, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$magasin->getId(), $request->getPayload()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $magasin->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($magasin);
             $entityManager->flush();
         }

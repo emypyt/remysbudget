@@ -68,5 +68,3 @@ class RegistrationController extends AbstractController
         ]);
     }
 }
-
-
