@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="1fa7d078-a771-447f-abb5-cca57db20daf" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/config/packages/security.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/config/packages/security.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/registration/register.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/registration/register.html.twig" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -205,7 +206,8 @@
       <workItem from="1773405988521" duration="6981000" />
       <workItem from="1773849630768" duration="1345000" />
       <workItem from="1774011135795" duration="9609000" />
-      <workItem from="1774021057358" duration="628000" />
+      <workItem from="1774021057358" duration="1225000" />
+      <workItem from="1774022616248" duration="295000" />
     </task>
     <servers />
   </component>
