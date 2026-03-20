@@ -3,36 +3,50 @@
 {% block title %}Connexion{% endblock %}
 
 {% block body %}
-    <form method="post">
+    <form method="post" action="{{ path('app_login') }}" data-turbo="false">
         {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            <div class="alert alert-danger">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
         {% endif %}
-
 
         <h1 class="titre">Rémy's Budget</h1>
         <h2 class="soustitre">Dépenser moins. Manger mieux. Cuisiner malin !</h2>
 
         <img class="stonks" src="{{ asset('img/stonks.png') }}" alt="stonks">
 
-        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="username" required autofocus>
+        <input
+            type="email"
+            name="_username"
+            id="username"
+            class="form-control"
+            value="{{ last_username }}"
+            placeholder="Email"
+            autocomplete="username"
+            required
+            autofocus
+        >
 
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" placeholder="Mot de passe" required>
-        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        <input
+            type="password"
+            name="_password"
+            id="password"
+            class="form-control"
+            placeholder="Mot de passe"
+            autocomplete="current-password"
+            required
+        >
 
-        {#
-            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
-            See https://symfony.com/doc/current/security/remember_me.html
-
-            <div class="checkbox mb-3">
-                <input type="checkbox" name="_remember_me" id="_remember_me">
-                <label for="_remember_me">Remember me</label>
-            </div>
-        #}
+        <input
+            type="hidden"
+            name="_csrf_token"
+            value="{{ csrf_token('authenticate') }}"
+        >
 
         <button class="bouton" type="submit">
             Se connecter
         </button>
 
-        <a href="{{ path('app_register') }}" class="lien">Nouveau ? Créer un compte !</a>    </form>
-
+        <a href="{{ path('app_register') }}" class="lien">Nouveau ? Créer un compte !</a>
+    </form>
 {% endblock %}
