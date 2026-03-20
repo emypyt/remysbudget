@@ -6,7 +6,8 @@
 {% block body %}
 
 	<div class="jsp">
-		<h1 class="titre">👋 Bienvenue {{ app.user.pseudo }}</h1>
+		<h1 class="titre">👋 Bienvenue
+			{{ app.user.pseudo }}</h1>
 
 
 		<div class="listes">
@@ -25,7 +26,7 @@
 			{% for listecourse in listecourses %}
 				<div class="liste">
 					<h2>{{ listecourse.nom }}</h2>
-					{% for produit in listecourse.articleListes %}
+					{% for produit in listecourse.articleListes|slice(0, 3) %}
 						<div class="produit">
 							<p>{{ produit.article.nom }}</p>
 							<p>Quantité :
@@ -33,6 +34,7 @@
 							<p>Acheté :
 								{{ produit.achete ? 'Oui' : 'Non' }}</p>
 							<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}" style="max-width:100px; max-height:100px;">
+
 						</div>
 					{% else %}
 						<p>Cette liste n'a pas encore d'article</p>
