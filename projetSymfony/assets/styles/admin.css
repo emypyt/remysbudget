@@ -1,0 +1,109 @@
+.admin h1{
+    text-align: center;
+}
+
+.admin .stats, .admin .modifications{
+    background-color: white;
+    border-radius: 30px;
+    margin: 5vh;
+    padding : 5vh;
+}
+
+
+.boutons {
+    display: flex;
+    background: white;
+    font-family: lexend;
+    margin-bottom: 0;
+}
+
+.bouton {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px 30px 0px 0px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: darkgray;
+    transition: background 0.2s, color 0.2s;
+    margin-bottom: -3px;
+    padding-bottom: 15px;
+}
+
+.bouton.actif {
+    background: #FFE02D; 
+    color: black;
+    font-weight: 700;
+}
+
+.bouton:hover:not(.actif) {
+    background: rgba(0,0,0,0.06);
+}
+
+.partieArticles,
+.partieCategories,
+.partieMagasins {
+    display: none;
+    border: 3px solid #FFE02D;
+    border-radius: 0px 0px 12px 12px;
+    padding: 24px 28px;
+    min-height: 160px;
+}
+
+.partieArticles.active,
+.partieCategories.active,
+.partieMagasins.active {
+    display: block;
+}
+
+.partieArticles h2,
+.partieCategories h2,
+.partieMagasins h2 {
+    display: none;
+}
+
+.partieArticles ul,
+.partieCategories ul,
+.partieMagasins ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px 0;
+}
+
+.partieArticles li,
+.partieCategories li,
+.partieMagasins li {
+    padding: 6px 0;
+    gap: 12px;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.partieArticles li a:hover,
+.partieCategories li a:hover,
+.partieMagasins li a:hover {
+    opacity: 0.5;
+}
+
+.partieArticles > a,
+.partieCategories > a,
+.partieMagasins > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.partieArticles > a:hover,
+.partieCategories > a:hover,
+.partieMagasins > a:hover {
+    color: #FFE02D;
+}
