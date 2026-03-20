@@ -23,12 +23,6 @@ class RegistrationFormType extends AbstractType
                     'placeholder' => 'email@univ-lyon1.fr'
                 ]
             ])
-            ->add('pseudo', null, [
-                'label' => false,
-                'attr' => [
-                    'placeholder' => 'Pseudo'
-                ]
-            ])
             ->add('agreeTerms', CheckboxType::class, [
                 'mapped' => false,
                 'constraints' => [

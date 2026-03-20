@@ -9,11 +9,11 @@
 
 		<!-- =============================STYLE============================= -->
 		{% block stylesheets %}
-			{% if app.request.attributes.get('_route') in ['app_login', 'app_register'] %}
+			{% if app.request.attributes.get('_route') in ['app_login', 'app_register', 'app_choose_pseudo'] %}
 				<link rel="stylesheet" href="{{ asset('styles/login.css') }}">
 			{% endif %}
 
-			
+
 
 			{% if app.request.attributes.get('_route') in ['app_listecourses_index', 'app_listecourses_new', 'app_listecourses_edit', 'app_listecourses_delete', 'app_user_edit'] %}
 				<link rel="stylesheet" href="{{ asset('styles/liste.css') }}">
@@ -38,7 +38,7 @@
 	<body>
 
 		{% block header %}
-			{% if app.request.attributes.get('_route') not in ['app_login', 'app_register'] %}
+			{% if app.request.attributes.get('_route') not in ['app_login', 'app_register', 'app_choose_pseudo'] %}
 				{% include 'header.html.twig' %}
 			{% endif %}
 		{% endblock %}
@@ -52,6 +52,6 @@
 
 			{{ importmap('app') }}
 		{% endblock %}
-		
+
 	</body>
 </html>
