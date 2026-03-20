@@ -65,6 +65,7 @@ final class ListecoursesController extends AbstractController
         ArticleMagasinRepository $articleMagasinRepository,
         EntityManagerInterface $entityManager
     ): Response {
+        $message = $request->query->get('message');
         $form = $this->createForm(ListecoursesType::class, $listecourse);
         $form->handleRequest($request);
 
@@ -116,6 +117,7 @@ final class ListecoursesController extends AbstractController
             'magasins' => $magasins,
             'magasinSelectionne' => $magasinSelectionne,
             'prixArticles' => $prixArticles,
+            'message' => $message,
         ]);
     }
 
@@ -131,8 +133,9 @@ final class ListecoursesController extends AbstractController
     }
 
     #[Route('/{listeId}/add/{articleId}', name: 'app_listecourses_add_article')]
-    public function addArticle(int $listeId, int $articleId, ArticleRepository $articleRepository, ListecoursesRepository $listecoursesRepository, EntityManagerInterface $entityManager): Response
+    public function addArticle(Request $request, int $listeId, int $articleId, ArticleRepository $articleRepository, ListecoursesRepository $listecoursesRepository, EntityManagerInterface $entityManager): Response
     {
+        $message = $request->query->get('message');
         $liste = $listecoursesRepository->find($listeId);
         $article = $articleRepository->find($articleId);
 
@@ -157,6 +160,7 @@ final class ListecoursesController extends AbstractController
         }
 
         $entityManager->flush();
+
 
         return $this->redirectToRoute('app_listecourses_edit', [
             'id' => $listeId
@@ -199,15 +203,17 @@ final class ListecoursesController extends AbstractController
             $user = $userRepository->findOneBy(['email' => $email]);
 
             if (!$user) {
-                $this->addFlash('error', 'Utilisateur introuvable.');
+                return $this->render('listecourses/partager.html.twig', [
+                    'listecourse' => $listecourse,
+                    'error' => 'Utilisateur introuvable.'
+                ]);
             } else {
                 $listecourse->addUser($user);
                 $entityManager->flush();
 
-                $this->addFlash('success', 'Liste partagée avec succès.');
-
                 return $this->redirectToRoute('app_listecourses_edit', [
-                    'id' => $listecourse->getId()
+                    'id' => $listecourse->getId(),
+                    'message' => 'success'
                 ]);
             }
         }

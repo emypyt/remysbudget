@@ -7,6 +7,13 @@
 {% block body %}
 	<div class="jsp jsp2">
 
+{% if message == 'success' %}
+    <div class="alert alert-success">
+        Liste partagée avec succès.
+    </div>
+{% endif %}
+	
+
 		<div class="entete">
 			<a href="{{ path('app_listecourses_index') }}" class="x">x</a>
 
@@ -39,12 +46,8 @@
 				{{ include('article/_delete_form.html.twig', { article: produit.article }) }}
 				<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
 
-				<div class="part">
 					<p>{{ produit.article.nom }}</p>
-					<p>Date du dernier achat</p>
-					<p class="date">17/01/2026 19:26:27</p>
-				</div>
-
+				
 				<div class="part">
 					<label class="quantite">Quantité :
 						<form method="post" action="{{ path('app_article_liste_update_quantite', {id: produit.id}) }}">
@@ -133,12 +136,8 @@
 
 					<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}" style="max-width:100px; max-height:100px;">
 
-					<div class="part">
 						<p>{{ article.nom }}</p>
-						<p>Date du dernier achat</p>
-						<p>17/01/2026  19:26:27</p>
-					</div>
-
+					
 					<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">Ajouter à la liste</a>
 				</div>
 
@@ -175,12 +174,8 @@
 			{% for article in articles %}
 				<div class="produit">
 					<img src="{{ asset('images/' ~ article.image) }}" alt="{{ article.nom }}" style="max-width:100px; max-height:100px;">
-					<div class="part">
 						<p>{{ article.nom }}</p>
-						<p>Date du dernier achat</p>
-						<p>17/01/2026  19:26:27</p>
-					</div>
-
+			
 					<p>
 						Prix :
 						{% if magasinSelectionne and prixArticles[article.id] is defined and prixArticles[article.id] is not null %}
