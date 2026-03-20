@@ -23,7 +23,7 @@ final class ListecoursesController extends AbstractController
     public function index(ListecoursesRepository $listecoursesRepository): Response
     {
         return $this->render('listecourses/index.html.twig', [
-            'listecourses' => $listecoursesRepository->findBy([], ['id' => 'DESC']),
+            'listecourses' => $listecoursesRepository->findByUser($this->getUser()),
         ]);
     }
 
@@ -35,12 +35,15 @@ final class ListecoursesController extends AbstractController
 
         if ($nom) {
             $listecourse->setNom($nom);
+            $listecourse->addUser($this->getUser());
 
             $entityManager->persist($listecourse);
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_listecourses_index');
+        return $this->redirectToRoute('app_listecourses_edit', [
+            'id' => $listecourse->getId()
+        ]);
     }
 
     //pas utile, on utilise seulement le edit
