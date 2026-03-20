@@ -3,11 +3,12 @@
 {% block title %}Edit Article{% endblock %}
 
 {% block body %}
-    <h1>Edit Article</h1>
+    <h1>Modification de l'article</h1>
 
-    {{ include('article/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_article_index') }}">back to list</a>
-
+    {{ include('article/_form.html.twig', {'button_label': 'Sauvegarder'}) }}
     {{ include('article/_delete_form.html.twig') }}
+
+    <a href="{{ path('app_admin') }}">Retour au tableau de bord</a>
+
+    
 {% endblock %}
