@@ -40,7 +40,9 @@ final class ListecoursesController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_listecourses_index');
+        return $this->redirectToRoute('app_listecourses_edit', [
+            'id' => $listecourse->getId()
+        ]);
     }
 
     //pas utile, on utilise seulement le edit

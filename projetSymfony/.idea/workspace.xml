@@ -3,8 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="1fa7d078-a771-447f-abb5-cca57db20daf" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/RegistrationController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/RegistrationController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/SecurityController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/SecurityController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/ListecoursesController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/ListecoursesController.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -206,7 +205,7 @@
       <workItem from="1772813089713" duration="1162000" />
       <workItem from="1773405988521" duration="6981000" />
       <workItem from="1773849630768" duration="1345000" />
-      <workItem from="1774011135795" duration="3380000" />
+      <workItem from="1774011135795" duration="3751000" />
     </task>
     <servers />
   </component>
