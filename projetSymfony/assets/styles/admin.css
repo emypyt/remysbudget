@@ -106,5 +106,5 @@ a{
 .partieArticles > a:hover,
 .partieCategories > a:hover,
 .partieMagasins > a:hover {
-    color: #FFE02D;
+    color: grey;
 }

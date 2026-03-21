@@ -3,11 +3,12 @@
 {% block title %}Inscription{% endblock %}
 
 {% block body %}
-    <h1 class="titre">Création de compte</h1>
 
     {{ form_errors(registrationForm) }}
 
     {{ form_start(registrationForm) }}
+    <h1 class="titre">Création de compte</h1>
+
     {{ form_row(registrationForm.email) }}
     {{ form_row(registrationForm.plainPassword, {
         label: false,
