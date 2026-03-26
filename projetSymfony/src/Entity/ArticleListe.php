@@ -39,6 +39,21 @@ class ArticleListe
     #[ORM\Column(type: 'float', nullable: true)]
     private ?float $prix_unitaire = null;
 
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Magasin $magasin = null;
+
+    public function getMagasin(): ?Magasin
+    {
+        return $this->magasin;
+    }
+
+    public function setMagasin(?Magasin $magasin): static
+    {
+        $this->magasin = $magasin;
+
+        return $this;
+    }
     public function getPrixUnitaire(): ?float
     {
         return $this->prix_unitaire;
@@ -49,7 +64,7 @@ class ArticleListe
         $this->prix_unitaire = $prix_unitaire;
         return $this;
     }
-    
+
 
     public function getId(): ?int
     {

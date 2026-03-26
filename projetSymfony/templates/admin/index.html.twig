@@ -8,6 +8,12 @@
 
 	<div class="admin">
 		<div class="stats">
+            <select id="magasinSelect">
+                {% for id, magasin in statsParMagasin %}
+                    <option value="{{ id }}">{{ magasin.nom }}</option>
+                {% endfor %}
+            </select>
+
 			<div class="stat">
 				<h3>Nombre d'articles</h3>
 				<p>{{ articles|length }}</p>
@@ -20,7 +26,91 @@
 				<h3>Nombre de magasins</h3>
 				<p>{{ magasins|length }}</p>
 			</div>
-		</div>
+
+            <div>
+                <p>Chiffre d'affaires</p>
+                <h2 id="caValue"></h2>
+            </div>
+
+            <div>
+                <p>Articles vendus</p>
+                <h2 id="nbArticlesValue"></h2>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="categoriesPieChart"></canvas>
+            </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+            <script>
+                const statsParMagasin = {{ statsParMagasin|json_encode|raw }};
+                const select = document.getElementById('magasinSelect');
+                const caValue = document.getElementById('caValue');
+                const nbArticlesValue = document.getElementById('nbArticlesValue');
+                const ctx = document.getElementById('categoriesPieChart');
+
+                let pieChart = null;
+
+                function generateBlueGradient(count) {
+                    return Array.from({ length: count }, (_, i) => {
+                        const lightness = 30 + (i * (50 / Math.max(count, 1)));
+                        return `hsl(220, 70%, ${lightness}%)`;
+                    });
+                }
+
+                function updateDashboard(magasinId) {
+                    const magasin = statsParMagasin[magasinId];
+
+                    if (!magasin) {
+                        caValue.textContent = '0 €';
+                        nbArticlesValue.textContent = '0';
+                        return;
+                    }
+
+                    caValue.textContent = Number(magasin.chiffreAffaires).toLocaleString('fr-FR', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }) + ' €';
+
+                    nbArticlesValue.textContent = Number(magasin.nbArticlesVendus).toLocaleString('fr-FR');
+
+                    const labels = Object.keys(magasin.categories);
+                    const data = Object.values(magasin.categories);
+                    const colors = generateBlueGradient(labels.length);
+
+                    if (pieChart) {
+                        pieChart.destroy();
+                    }
+
+                    pieChart = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: data,
+                                backgroundColor: colors,
+                                borderColor: '#fff',
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        }
+                    });
+                }
+
+                select.addEventListener('change', function () {
+                    updateDashboard(this.value);
+                });
+
+                updateDashboard(select.value);
+            </script>
+
+        </div>
+
+
 
 		<div class="modifications">
 
@@ -99,6 +189,6 @@
 
 
 		</div>
-
+    </div>
 
 	{% endblock %}

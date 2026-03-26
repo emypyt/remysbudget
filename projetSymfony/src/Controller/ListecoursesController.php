@@ -283,16 +283,30 @@ final class ListecoursesController extends AbstractController
     }
 
     #[Route('/article-liste/{id}/toggle', name: 'app_article_liste_toggle', methods: ['POST'])]
-    public function toggle(Request $request, ArticleListe $articleListe, EntityManagerInterface $em): Response
-    {
+    public function toggle(
+        Request $request,
+        ArticleListe $articleListe,
+        EntityManagerInterface $em,
+        MagasinRepository $magasinRepository
+    ): Response {
         $articleListe->setAchete(!$articleListe->isAchete());
         $magasinId = $request->request->get('magasin');
-
         $prix = $request->request->get('prix');
 
         if ($articleListe->isAchete()) {
-            if ($prix !== null) {
-                $articleListe->setPrixUnitaire($prix);
+            if ($prix !== null && $magasinId !== null) {
+                $magasin = $magasinRepository->find($magasinId);
+
+                if (!$magasin) {
+                    $this->addFlash('error', 'Magasin introuvable.');
+                    return $this->redirectToRoute('app_listecourses_edit', [
+                        'id' => $articleListe->getListe()->getId(),
+                        'magasin' => $magasinId
+                    ]);
+                }
+
+                $articleListe->setPrixUnitaire((float) $prix);
+                $articleListe->setMagasin($magasin);
             } else {
                 $this->addFlash('error', 'Veuillez sélectionner un magasin avant d\'acheter.');
                 return $this->redirectToRoute('app_listecourses_edit', [
@@ -300,6 +314,9 @@ final class ListecoursesController extends AbstractController
                     'magasin' => $magasinId
                 ]);
             }
+        } else {
+            $articleListe->setPrixUnitaire(null);
+            $articleListe->setMagasin(null);
         }
 
         $em->flush();
