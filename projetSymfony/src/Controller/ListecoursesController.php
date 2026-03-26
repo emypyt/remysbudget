@@ -155,7 +155,20 @@ final class ListecoursesController extends AbstractController
 
         $articles = $qb->getQuery()->getResult();
 
-        $ArticlesRecommandes = $articleRepository->findBy([], ['id' => 'DESC'], 5); //5 plus recents articles
+        //on recupere les articles deja dans la liste
+        $articlesDansLaListe = $listecourse->getArticleListes()->map(function (ArticleListe $al) {
+            return $al->getArticle()->getId();
+        })->toArray();
+
+        //on recupere les articles pas encore dans la liste
+        $queryBuilder = $articleRepository->createQueryBuilder('produit')->orderBy('produit.id', 'DESC')->setMaxResults(5);
+        if(!empty($articlesDansLaListe)) {
+            $queryBuilder->andWhere('produit.id NOT IN (:ids)')->setParameter('ids', $articlesDansLaListe);
+        }
+
+        $ArticlesRecommandes = $queryBuilder->orderBy('produit.id', 'DESC')->setMaxResults(5)->getQuery()->getResult();
+
+        
         $categories = $categorieRepository->findAll();
         $magasins = $magasinRepository->findAll();
 
@@ -283,16 +296,30 @@ final class ListecoursesController extends AbstractController
     }
 
     #[Route('/article-liste/{id}/toggle', name: 'app_article_liste_toggle', methods: ['POST'])]
-    public function toggle(Request $request, ArticleListe $articleListe, EntityManagerInterface $em): Response
-    {
+    public function toggle(
+        Request $request,
+        ArticleListe $articleListe,
+        EntityManagerInterface $em,
+        MagasinRepository $magasinRepository
+    ): Response {
         $articleListe->setAchete(!$articleListe->isAchete());
         $magasinId = $request->request->get('magasin');
-
         $prix = $request->request->get('prix');
 
         if ($articleListe->isAchete()) {
-            if ($prix !== null) {
-                $articleListe->setPrixUnitaire($prix);
+            if ($prix !== null && $magasinId !== null) {
+                $magasin = $magasinRepository->find($magasinId);
+
+                if (!$magasin) {
+                    $this->addFlash('error', 'Magasin introuvable.');
+                    return $this->redirectToRoute('app_listecourses_edit', [
+                        'id' => $articleListe->getListe()->getId(),
+                        'magasin' => $magasinId
+                    ]);
+                }
+
+                $articleListe->setPrixUnitaire((float) $prix);
+                $articleListe->setMagasin($magasin);
             } else {
                 $this->addFlash('error', 'Veuillez sélectionner un magasin avant d\'acheter.');
                 return $this->redirectToRoute('app_listecourses_edit', [
@@ -300,6 +327,9 @@ final class ListecoursesController extends AbstractController
                     'magasin' => $magasinId
                 ]);
             }
+        } else {
+            $articleListe->setPrixUnitaire(null);
+            $articleListe->setMagasin(null);
         }
 
         $em->flush();

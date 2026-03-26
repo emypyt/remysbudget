@@ -15,6 +15,40 @@ class ArticleListeRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, ArticleListe::class);
     }
+    public function getStatsParMagasin(): array
+    {
+        return $this->createQueryBuilder('al')
+            ->select('m.id AS magasinId')
+            ->addSelect('m.nom AS magasinNom')
+            ->addSelect('SUM(al.quantite) AS nbArticlesVendus')
+            ->addSelect('SUM(al.quantite * al.prix_unitaire) AS chiffreAffaires')
+            ->join('al.magasin', 'm')
+            ->where('al.achete = :achete')
+            ->setParameter('achete', true)
+            ->groupBy('m.id')
+            ->orderBy('m.nom', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function getRepartitionCategoriesParMagasin(): array
+    {
+        return $this->createQueryBuilder('al')
+            ->select('m.id AS magasinId')
+            ->addSelect('m.nom AS magasinNom')
+            ->addSelect('c.nom AS categorieNom')
+            ->addSelect('SUM(al.quantite * al.prix_unitaire) AS montantCategorie')
+            ->join('al.magasin', 'm')
+            ->join('al.article', 'a')
+            ->join('a.categories', 'c')
+            ->where('al.achete = :achete')
+            ->setParameter('achete', true)
+            ->groupBy('m.id, c.id')
+            ->orderBy('m.nom', 'ASC')
+            ->addOrderBy('c.nom', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
     //    /**
     //     * @return ArticleListe[] Returns an array of ArticleListe objects
