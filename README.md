@@ -5,7 +5,7 @@ Ce projet est une liste de courses permettant à un utilisateur de prévoir ses 
 
 ## Description
 Ce blog propose une interface où chaque utilisateur peut :
-* créer un compte personnel grâce à une adresse mail et un mot de passe, 
+* créer un compte personnel grâce à une adresse mail et un mot de passe,
 * modifier les informations de son profil (adresse mail, mot de passe, pseudo),
 * créer une liste de courses,
 * ajouter des articles (et leur quantité) à la liste depuis les recommandations ou la liste des articles,
@@ -26,16 +26,16 @@ Se rendre dans **C:\wamp64\www** puis
 taper : ```git clone https://forge.univ-lyon1.fr/p2401210/projetsymfony.git```
 
 ### 2.    Installer les dépendances avec Composer
-Toujours dans ce même terminal, taper : 
+Toujours dans ce même terminal, taper :
 
-```cd projetsymfony``` 
+```cd projetsymfony```
 
-puis 
+puis
 
-```composer install``` 
+```composer install```
 
 ### 3.    Créer la base de données
-Dans le fichier **projetsymfony/projetsymfony/.env** modifier cette ligne 
+Dans le fichier **projetsymfony/projetsymfony/.env** modifier cette ligne
 ```
 DATABASE_URL="mysql://root:password@127.0.0.1:3306/projetsymfony"
 ```
@@ -43,11 +43,11 @@ en remplaçant **root** par votre nom d'utilisateur phpMyAdmin et **password** p
 
 Dans le terminal que vous avez ouvert plus tôt, taper :
 
-```cd projetsymfony``` 
+```cd projetsymfony```
 
 puis
 
-```php bin/console doctrine:database:create``` 
+```php bin/console doctrine:database:create```
 
 ### 4.    Exécuter les migrations pour créer les tables
 Toujour dans le terminal, tapez :
@@ -59,10 +59,15 @@ puis répondez **yes** à la question posée.
 
 ### 5.    Lancer un serveur local
 Lancez votre serveur (WAMP/MAMP)
-Créez un virtualhost pour faciliter l'utilisation du projet :
-(instructions pour WAMP)
-* Dans le menu de Wampserver, cliquez sur **Vos VirtualHosts**, dans "nom du VirtualHost" rentrez **liste2courses.local**, dans "chemin" rentrez **c:/wamp64/www/projetsymfony/projetsymfony/public**
 
+Créer un virtualhost pour faciliter l'utilisation du projet (WAMP) :
+* Cliquez sur l’icône Wamp dans la barre des tâches
+* Allez dans **Outils → Ajouter un VirtualHost**
+* Dans "nom du VirtualHost" entrez **liste2courses.local**
+* Dans "chemin" entrez **c:/wamp64/www/projetsymfony/projetsymfony/public**
+* Validez puis redémarrez tous les services Wamp
+
+Le virtualhost sera automatiquement configuré et accessible via cette adresse.
 
 ### 6.    Se rendre sur le site
 Sur un navigateur, se rendre à l'adresse : _http://projetsymfony_
@@ -87,5 +92,4 @@ Sur un navigateur, se rendre à l'adresse : _http://projetsymfony_
 
 ## Auteurs
 Emy PAYET, Leia QUILICHINI, Sébastien TREMILLON, G4S4
-
 
