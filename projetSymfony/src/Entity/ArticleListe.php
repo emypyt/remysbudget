@@ -35,6 +35,22 @@ class ArticleListe
     #[ORM\Column]
     private ?bool $achete = null;
 
+    //ca va enregistrer le prix de l'article lorsque l'utilisateur clique sur acheter
+    #[ORM\Column(type: 'float', nullable: true)]
+    private ?float $prix_unitaire = null;
+
+    public function getPrixUnitaire(): ?float
+    {
+        return $this->prix_unitaire;
+    }
+
+    public function setPrixUnitaire(?float $prix_unitaire): self
+    {
+        $this->prix_unitaire = $prix_unitaire;
+        return $this;
+    }
+    
+
     public function getId(): ?int
     {
         return $this->id;

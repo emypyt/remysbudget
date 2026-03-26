@@ -109,7 +109,7 @@ final class ListecoursesController extends AbstractController
 
         return $this->render('listecourses/edit.html.twig', [
             'listecourse' => $listecourse,
-            'form' => $form,
+            'form' => $form->createView(),
             'articles' => $articles,
             'ArticlesRecommandes' => $ArticlesRecommandes,
             'categories' => $categories,
@@ -178,15 +178,7 @@ final class ListecoursesController extends AbstractController
         return $this->redirect($request->headers->get('referer'));
     }
 
-    #[Route('/article-liste/{id}/toggle', name: 'app_article_liste_toggle', methods: ['POST'])]
-    public function toggleAchete(ArticleListe $articleListe, EntityManagerInterface $em, Request $request): Response
-    {
-        $articleListe->setAchete(!$articleListe->isAchete());
 
-        $em->flush();
-
-        return $this->redirect($request->headers->get('referer'));
-    }
     #[Route('/{id}/partager', name: 'app_listecourses_partager', methods: ['GET', 'POST'])]
     public function partager(
         Request $request,
@@ -220,6 +212,34 @@ final class ListecoursesController extends AbstractController
 
         return $this->render('listecourses/partager.html.twig', [
             'listecourse' => $listecourse,
+        ]);
+    }
+
+    #[Route('/article-liste/{id}/toggle', name: 'app_article_liste_toggle', methods: ['POST'])]
+    public function toggle(Request $request, ArticleListe $articleListe, EntityManagerInterface $em): Response
+    {
+        $articleListe->setAchete(!$articleListe->isAchete());
+        $magasinId = $request->request->get('magasin');
+
+        $prix = $request->request->get('prix');
+
+        if ($articleListe->isAchete()) {
+            if ($prix !== null) {
+                $articleListe->setPrixUnitaire($prix);
+            } else {
+                $this->addFlash('error', 'Veuillez sélectionner un magasin avant d\'acheter.');
+                return $this->redirectToRoute('app_listecourses_edit', [
+                    'id' => $articleListe->getListe()->getId(),
+                    'magasin' => $magasinId
+                ]);
+            }
+        }
+
+        $em->flush();
+
+        return $this->redirectToRoute('app_listecourses_edit', [
+            'id' => $articleListe->getListe()->getId(),
+            'magasin' => $magasinId
         ]);
     }
 }
