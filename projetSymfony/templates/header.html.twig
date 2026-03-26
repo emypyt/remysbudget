@@ -1,8 +1,8 @@
 <header>
-    <a href="{{ path('app_listecourses_index') }}" class="user">
+    <a href="{% if is_granted('ROLE_ADMIN') %}{{ path('app_admin') }}{% else %}{{ path('app_listecourses_index') }}{% endif %}" class="user">
       <img src="{{asset('img/stonks.png') }}" alt="logo_remy">
 		</a>
-    <a href="{{ path('app_listecourses_index') }}" class="user">
+    <a href="{% if is_granted('ROLE_ADMIN') %}{{ path('app_admin') }}{% else %}{{ path('app_listecourses_index') }}{% endif %}" class="user">
 			  <h1>Rémy's Budget</h1>
 		</a>
     <div id="LogInfo">
