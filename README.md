@@ -70,7 +70,7 @@ Créer un virtualhost pour faciliter l'utilisation du projet (WAMP) :
 Le virtualhost sera automatiquement configuré et accessible via cette adresse.
 
 ### 6.    Se rendre sur le site
-Sur un navigateur, se rendre à l'adresse : _http://projetsymfony_
+Sur un navigateur, se rendre à l'adresse : _http://liste2courses.local_
 
 ## Utilisation
 ### Si vous êtes un utilisateur :
