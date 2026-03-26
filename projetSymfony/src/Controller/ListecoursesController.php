@@ -155,7 +155,20 @@ final class ListecoursesController extends AbstractController
 
         $articles = $qb->getQuery()->getResult();
 
-        $ArticlesRecommandes = $articleRepository->findBy([], ['id' => 'DESC'], 5); //5 plus recents articles
+        //on recupere les articles deja dans la liste
+        $articlesDansLaListe = $listecourse->getArticleListes()->map(function (ArticleListe $al) {
+            return $al->getArticle()->getId();
+        })->toArray();
+
+        //on recupere les articles pas encore dans la liste
+        $queryBuilder = $articleRepository->createQueryBuilder('produit')->orderBy('produit.id', 'DESC')->setMaxResults(5);
+        if(!empty($articlesDansLaListe)) {
+            $queryBuilder->andWhere('produit.id NOT IN (:ids)')->setParameter('ids', $articlesDansLaListe);
+        }
+
+        $ArticlesRecommandes = $queryBuilder->orderBy('produit.id', 'DESC')->setMaxResults(5)->getQuery()->getResult();
+
+        
         $categories = $categorieRepository->findAll();
         $magasins = $magasinRepository->findAll();
 

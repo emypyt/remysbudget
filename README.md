@@ -15,10 +15,11 @@ Ce blog propose une interface où chaque utilisateur peut :
 
 Il existe un compte administrateur qui permet :
 * d'ajouter, de modifier et de supprimer des articles, des catégories et des magasins
+* de voir des statistiques (chiffre d'affaires par magasin, nom de magasin/catégories/produits/articles vendus)
 
 ## Installation
 ### 0. Vérification du matériel requis
-Ce projet nécessite l'installation de Composer (que vous pouvez télécharger [ici](https://getcomposer.org/download/)), de la version 8.4.x (ou supérieure) de PHP et un serveur web (WAMP/MAMP)
+Ce projet nécessite l'installation de Composer (que vous pouvez télécharger [ici](https://getcomposer.org/download/)), de Node.js (que vous pouvez télécharger [ici](https://nodejs.org/en/download)), de la version 8.4.x (ou supérieure) de PHP et un serveur web (WAMP/MAMP)
 
 ### 1.    Cloner le projet
 Se rendre dans **C:\wamp64\www** puis
@@ -60,7 +61,7 @@ puis répondez **yes** à la question posée.
 Lancez votre serveur (WAMP/MAMP)
 Créez un virtualhost pour faciliter l'utilisation du projet :
 (instructions pour WAMP)
-* Dans le menu de Wampserver, cliquez sur **Vos VirtualHosts**, dans "nom du VirtualHost" rentrez **projetsymfony**, dans "chemin" rentrez **c:/wamp64/www/projetsymfony/projetsymfony/public**
+* Dans le menu de Wampserver, cliquez sur **Vos VirtualHosts**, dans "nom du VirtualHost" rentrez **liste2courses.local**, dans "chemin" rentrez **c:/wamp64/www/projetsymfony/projetsymfony/public**
 
 
 ### 6.    Se rendre sur le site
@@ -72,10 +73,10 @@ Sur un navigateur, se rendre à l'adresse : _http://projetsymfony_
 * rentrez un nom pour votre liste puis appuyez sur **Ajouter une liste**
 * en parcourant la liste des articles déjà créés, cliquez sur un article qui vous intéresse pour l'acheter
 * sélectionnez la quantité que vous souhaitez
-* Choisissez un magasin pour voir le prix
+* choisissez un magasin pour voir le prix
 * partagez votre liste à votre entourage
-* une fois dans le magasin, cliquez sur "acheter l'article" pour actualiser vos statistiques
-* une fois les courses terminées, accedez aux statistiques de vos achats pour vous rendre compte que l'inflation ne s'arrête jamais
+* une fois dans le magasin, cliquez sur **acheter l'article** pour actualiser vos statistiques
+* une fois les courses terminées, accédez aux statistiques de vos achats pour vous rendre compte que l'inflation ne s'arrête jamais
 
 ### Si vous êtes un administrateur :
 * connectez-vous ou créez un compte (avec *minh@ad.fr* comme adresse mail)
@@ -87,5 +88,4 @@ Sur un navigateur, se rendre à l'adresse : _http://projetsymfony_
 ## Auteurs
 Emy PAYET, Leia QUILICHINI, Sébastien TREMILLON, G4S4
 
-## Statut du projet
-Projet terminé.
+
