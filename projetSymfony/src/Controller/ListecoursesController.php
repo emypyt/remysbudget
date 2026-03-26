@@ -68,6 +68,8 @@ final class ListecoursesController extends AbstractController
 
         $moyennePrix = $totalQuantite > 0 ? $totalAchats / $totalQuantite : 0;
 
+        array_unshift($listecoursesAll, null);
+
         $page = max(1, $request->query->getInt('page', 1));
         $parPage = 3;
 
@@ -92,6 +94,7 @@ final class ListecoursesController extends AbstractController
             'totalPages' => $totalPages,
         ]);
     }
+
     #[Route('/new', name: 'app_listecourses_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
