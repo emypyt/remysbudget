@@ -309,4 +309,17 @@ final class ListecoursesController extends AbstractController
             'magasin' => $magasinId
         ]);
     }
+
+    #[Route('/article-liste/{id}/delete', name: 'app_article_liste_delete', methods: ['POST'])]
+    public function deleteArticleListe(Request $request, ArticleListe $articleListe, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('delete' . $articleListe->getId(), $request->request->get('_token'))) {
+            $em->remove($articleListe);
+            $em->flush();
+        }
+
+        return $this->redirectToRoute('app_listecourses_edit', [
+            'id' => $articleListe->getListe()->getId(),
+        ]);
+    }
 }

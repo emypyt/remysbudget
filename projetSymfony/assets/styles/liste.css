@@ -29,6 +29,7 @@ body {
     display: flex;
     justify-content: space-around;
     gap: 10px;
+    margin: 50px;
 }
 
 .liste {
@@ -105,6 +106,16 @@ a:hover:not(.x):not(.user),
     margin: 5px;
 }
 
+a.share {
+    font-size: 20px !important;
+}
+
+a.ajouter {
+    font-size: 20px !important;
+    max-width: 200px;
+    padding : 10px;
+}
+
 .share img {
     align-items: center;
     width: 30px;
@@ -127,6 +138,10 @@ button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.bou
     background: none;
     border: none;
     padding: 10px;
+}
+
+.btn-achete {
+    margin-bottom: 10px;
 }
 
 .total {

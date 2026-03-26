@@ -44,7 +44,8 @@
 		{% for produit in listecourse.articleListes %}
 			<div class="produit">
 
-				{{ include('article/_delete_form.html.twig', { article: produit.article }) }}
+				{{ include('article_liste/_delete_form.html.twig', { articleListe: produit }) }}
+
 				<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}">
 
 				<p>{{ produit.article.nom }}</p>
@@ -148,7 +149,7 @@
 
 					<p>{{ article.nom }}</p>
 
-					<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">Ajouter à la liste</a>
+					<a class="ajouter" href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">Ajouter à la liste</a>
 				</div>
 
 			{% else %}
@@ -198,7 +199,7 @@
 						{% endif %}
 					</p>
 
-					<a href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">
+					<a class="ajouter" href="{{ path('app_listecourses_add_article', {listeId: listecourse.id, articleId: article.id}) }}">
 						Ajouter à la liste
 					</a>
 				</div>
