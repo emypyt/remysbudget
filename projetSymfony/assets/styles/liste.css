@@ -1,4 +1,5 @@
-html, body {
+html,
+body {
     margin: 0;
     padding: 0;
     min-height: 100%;
@@ -24,7 +25,7 @@ html, body {
 }
 
 
-.listes{
+.listes {
     display: flex;
     justify-content: space-around;
     gap: 10px;
@@ -37,26 +38,31 @@ html, body {
     border-radius: 0 0 30px 30px;
     height: 400px;
     width: 300px;
-    margin:0;
+    margin: 0;
 }
 
 h2 {
-    margin:0;
+    margin: 0;
     padding: 10px;
     background-color: #95A4D3;
     color: white;
     font-size: x-large;
 }
 
+.h2 {
+    margin: 10px 0;
+}
+
 .contenu {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap:10px;
+    gap: 10px;
     margin: 3%;
 }
 
-a:not(.x):not(.user), .ajout{
+a:not(.x):not(.user),
+.ajout {
     background-color: var(--bleufonce);
     color: white;
     width: 80%;
@@ -65,7 +71,9 @@ a:not(.x):not(.user), .ajout{
     text-decoration: none;
     text-align: center;
 }
-a:hover:not(.x):not(.user), .ajout:hover{
+
+a:hover:not(.x):not(.user),
+.ajout:hover {
     background-color: #95A4D3;
 }
 
@@ -92,14 +100,14 @@ a:hover:not(.x):not(.user), .ajout:hover{
     max-width: 200px;
     height: 40px;
     display: inline-flex;
-    align-items: center;  
+    align-items: center;
     justify-content: center;
     margin: 5px;
 }
 
 .share img {
     align-items: center;
-    width:30px;
+    width: 30px;
 }
 
 button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.boutonRecettes) {
@@ -112,13 +120,13 @@ button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.bou
 
 .btn img {
     width: 50px;
-    
+
 }
 
 .btn {
     background: none;
-    border: none;  
-    padding: 10px;  
+    border: none;
+    padding: 10px;
 }
 
 .total {
@@ -132,7 +140,7 @@ button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.bou
 
 
 .produit {
-    display : flex;
+    display: flex;
     border: solid 3px #828282;
     border-radius: 15px;
     align-items: center;
@@ -158,16 +166,17 @@ button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.bou
     height: 80px;
 }
 
-#sectionArticles{
+#sectionArticles {
     border: 8px solid #FFE02D;
     border-radius: 0px 0px 30px 30px;
     padding-top: 10px;
 }
 
-.boutonAjoutArticle, .boutonRecettes {
+.boutonAjoutArticle,
+.boutonRecettes {
     flex: 1;
     padding: 12px 24px;
-    border: 3px solid #FFE02D;  
+    border: 3px solid #FFE02D;
     border-radius: 12px 12px 0px 0px;
     font-size: 1rem;
     font-weight: 500;
@@ -180,9 +189,65 @@ button:not(.btn):not(.ajout):not(.btnPoubelle):not(.boutonAjoutArticle):not(.bou
 }
 
 
-.boutonAjoutArticle.actif, .boutonRecettes.actif {
-    background: #FFE02D; 
+.boutonAjoutArticle.actif,
+.boutonRecettes.actif {
+    background: #FFE02D;
     color: white;
     font-weight: 700;
 }
 
+
+.stats-globales {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    grid-template-rows: repeat(2, auto);
+    gap: 8px;
+    justify-content: center;
+}
+
+.cadrejaune {
+    border: solid 3px #FFE02D;
+    border-radius: 15px;
+
+}
+
+
+.div4 {
+    grid-column-start: 1;
+    grid-row-start: 2;
+}
+
+.div5 {
+    grid-row-start: 3;
+}
+
+.div4,
+.div5 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+.chart-container {
+    grid-row: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 2;
+    height: 100%;
+    min-height: 300px;
+    padding: 20px;
+}
+
+.stats-globales img {
+    width: 150px;
+}
+
+
+.pagination {
+    padding : 15px;
+}
+
+a {
+    padding : 0 10px;
+}
