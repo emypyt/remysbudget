@@ -23,11 +23,64 @@ final class ListecoursesController extends AbstractController
     #[Route(name: 'app_listecourses_index', methods: ['GET'])]
     public function index(ListecoursesRepository $listecoursesRepository): Response
     {
+        $listecourses = $listecoursesRepository->findByUser($this->getUser());
+
+        $totalAchats = 0;
+        $totalQuantite = 0;
+        $achatPlusCher = null;
+        $prixMax = 0;
+        $articleMoinsCher = null;
+        $prixMin = null;
+
+        $depensesParCategorie = [];
+
+        foreach ($listecourses as $listecourse) {
+            foreach ($listecourse->getArticleListes() as $articleListe) {
+                if ($articleListe->isAchete() && $articleListe->getPrixUnitaire() !== null) {
+                    $quantite = $articleListe->getQuantite();
+                    $prix = $articleListe->getPrixUnitaire();
+                    $montant = $quantite * $prix;
+
+                    $totalAchats += $montant;
+                    $totalQuantite += $quantite;
+
+                    if ($prix > $prixMax) {
+                        $prixMax = $prix;
+                        $achatPlusCher = $articleListe;
+                    }
+
+                    if ($prixMin === null || $prix < $prixMin) {
+                        $prixMin = $prix;
+                        $articleMoinsCher = $articleListe;
+                    }
+
+                    foreach ($articleListe->getArticle()->getCategories() as $categorie) {
+                        $nomCategorie = $categorie->getNom();
+
+                        if (!isset($depensesParCategorie[$nomCategorie])) {
+                            $depensesParCategorie[$nomCategorie] = 0;
+                        }
+
+                        $depensesParCategorie[$nomCategorie] += $montant;
+                    }
+                }
+            }
+        }
+
+        $moyennePrix = $totalQuantite > 0 ? $totalAchats / $totalQuantite : 0;
+
         return $this->render('listecourses/index.html.twig', [
-            'listecourses' => $listecoursesRepository->findByUser($this->getUser()),
+            'listecourses' => $listecourses,
+            'totalAchats' => $totalAchats,
+            'achatPlusCher' => $achatPlusCher,
+            'prixMax' => $prixMax,
+            'articleMoinsCher' => $articleMoinsCher,
+            'prixMin' => $prixMin,
+            'moyennePrix' => $moyennePrix,
+            'categoriesChart' => array_keys($depensesParCategorie),
+            'montantsChart' => array_values($depensesParCategorie),
         ]);
     }
-
     #[Route('/new', name: 'app_listecourses_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {

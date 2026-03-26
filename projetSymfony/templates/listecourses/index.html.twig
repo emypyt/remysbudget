@@ -10,6 +10,87 @@
 			{{ app.user.pseudo }}</h1>
 
 
+        <div class="stats-globales">
+            <h2>Mes statistiques</h2>
+
+            <p>
+                <strong>Somme totale des achats :</strong>
+                {{ totalAchats|number_format(2, ',', ' ') }} €
+            </p>
+
+            {% if achatPlusCher %}
+                <p>
+                    <strong>Article le plus cher :</strong>
+                    {{ achatPlusCher.article.nom }}
+                    :
+                    {{ prixMax|number_format(2, ',', ' ') }} €
+                </p>
+            {% else %}
+                <p>
+                    <strong>Article le plus cher :</strong>
+                    Aucun achat pour le moment
+                </p>
+            {% endif %}
+
+            {% if articleMoinsCher %}
+                <p>
+                    <strong>Article le moins cher :</strong>
+                    {{ articleMoinsCher.article.nom }}
+                    :
+                    {{ prixMin|number_format(2, ',', ' ') }} €
+                </p>
+            {% else %}
+                <p>
+                    <strong>Article le moins cher :</strong>
+                    Aucun achat pour le moment
+                </p>
+            {% endif %}
+            <p>
+                <strong>Prix moyen par article :</strong>
+                {{ moyennePrix|number_format(2, ',', ' ') }} €
+            </p>
+
+            <div class="chart-container">
+                <canvas id="categoriesPieChart"></canvas>
+            </div>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+            <script>
+                const labels = {{ categoriesChart|json_encode|raw }};
+                const data = {{ montantsChart|json_encode|raw }};
+
+                const nb = labels.length;
+
+                const couleurs = labels.map((_, i) => {
+                    // 220 = bleu (teinte)
+                    // on fait varier la luminosité
+                    const lightness = 30 + (i * (50 / nb));
+                    return `hsl(220, 70%, ${lightness}%)`;
+                });
+
+                const ctx = document.getElementById('categoriesPieChart');
+
+                new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: couleurs,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            </script>
+        </div>
+
+
+
 		<div class="listes">
 			<div class="liste">
 				<h2>Nouvelle liste</h2>
@@ -23,7 +104,9 @@
 			</div>
 
 
+
 			{% for listecourse in listecourses %}
+
 				<div class="liste">
 					<h2>{{ listecourse.nom }}</h2>
 					{% for produit in listecourse.articleListes|slice(0, 3) %}

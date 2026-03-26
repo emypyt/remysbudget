@@ -34,7 +34,7 @@ class ArticleMagasin
         return $this->magasin;
     }
 
-    public function setMagasin(Magasin $magasin): static
+    public function setMagasin(?Magasin $magasin): static
     {
         $this->magasin = $magasin;
 
@@ -46,7 +46,7 @@ class ArticleMagasin
         return $this->article;
     }
 
-    public function setArticle(Article $article): static
+    public function setArticle(?Article $article): static
     {
         $this->article = $article;
 

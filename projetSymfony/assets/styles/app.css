@@ -15,3 +15,9 @@ body {
     font-size: 20px;
     color: black;
 }
+
+.chart-container {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
