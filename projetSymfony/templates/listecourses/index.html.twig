@@ -1,14 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Listecourses index
-{% endblock %}
+{% block title %}Listecourses index{% endblock %}
 
 {% block body %}
 
-	<div class="jsp">
-		<h1 class="titre">👋 Bienvenue
-			{{ app.user.pseudo }}</h1>
-
+    <div class="jsp">
+        <h1 class="titre">👋 Bienvenue {{ app.user.pseudo }}</h1>
 
         <div class="stats-globales">
             <h2>Mes statistiques</h2>
@@ -21,8 +18,7 @@
             {% if achatPlusCher %}
                 <p>
                     <strong>Article le plus cher :</strong>
-                    {{ achatPlusCher.article.nom }}
-                    :
+                    {{ achatPlusCher.article.nom }} :
                     {{ prixMax|number_format(2, ',', ' ') }} €
                 </p>
             {% else %}
@@ -35,8 +31,7 @@
             {% if articleMoinsCher %}
                 <p>
                     <strong>Article le moins cher :</strong>
-                    {{ articleMoinsCher.article.nom }}
-                    :
+                    {{ articleMoinsCher.article.nom }} :
                     {{ prixMin|number_format(2, ',', ' ') }} €
                 </p>
             {% else %}
@@ -45,6 +40,7 @@
                     Aucun achat pour le moment
                 </p>
             {% endif %}
+
             <p>
                 <strong>Prix moyen par article :</strong>
                 {{ moyennePrix|number_format(2, ',', ' ') }} €
@@ -53,8 +49,8 @@
             <div class="chart-container">
                 <canvas id="categoriesPieChart"></canvas>
             </div>
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
             <script>
                 const labels = {{ categoriesChart|json_encode|raw }};
                 const data = {{ montantsChart|json_encode|raw }};
@@ -62,8 +58,6 @@
                 const nb = labels.length;
 
                 const couleurs = labels.map((_, i) => {
-                    // 220 = bleu (teinte)
-                    // on fait varier la luminosité
                     const lightness = 30 + (i * (50 / nb));
                     return `hsl(220, 70%, ${lightness}%)`;
                 });
@@ -89,47 +83,52 @@
             </script>
         </div>
 
+        <div class="listes">
+            {% for listecourse in listecourses %}
+                <div class="liste">
 
+                    {% if listecourse is null %}
+                        <h2>Nouvelle liste</h2>
 
-		<div class="listes">
-			<div class="liste">
-				<h2>Nouvelle liste</h2>
+                        <div class="contenu">
+                            <form action="{{ path('app_listecourses_new') }}" method="post">
+                                <input type="text" name="nom" placeholder="Nom de la liste" required>
+                                <button type="submit" class="ajout">+ Ajouter une liste</button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <h2>{{ listecourse.nom }}</h2>
 
-				<div class="contenu">
-					<form action="{{ path('app_listecourses_new') }}" method="post">
-						<input type="text" name="nom" placeholder="Nom de la liste" required>
-						<button type="submit" class="ajout">+ Ajouter une liste</button>
-					</form>
-				</div>
-			</div>
+                        {% for produit in listecourse.articleListes|slice(0, 3) %}
+                            <div class="produit">
+                                <p>{{ produit.article.nom }}</p>
+                                <p>Quantité : {{ produit.quantite }}</p>
+                                <img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}" style="max-width:100px; max-height:100px;">
+                            </div>
+                        {% else %}
+                            <p>Cette liste n'a pas encore d'article</p>
+                        {% endfor %}
 
+                        <p>
+                            <a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">Consulter</a>
+                        </p>
+                    {% endif %}
 
+                </div>
+            {% endfor %}
+        </div>
 
-			{% for listecourse in listecourses %}
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="{{ path('app_listecourses_index', {'page': page - 1}) }}">Précédent</a>
+            {% endif %}
 
-				<div class="liste">
-					<h2>{{ listecourse.nom }}</h2>
-					{% for produit in listecourse.articleListes|slice(0, 3) %}
-						<div class="produit">
-							<p>{{ produit.article.nom }}</p>
-							<p>Quantité :
-								{{ produit.quantite }}</p>
-							<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}" style="max-width:100px; max-height:100px;">
+            <span>Page {{ page }} / {{ totalPages }}</span>
 
-						</div>
-					{% else %}
-						<p>Cette liste n'a pas encore d'article</p>
-					{% endfor %}
-					<p>
+            {% if page < totalPages %}
+                <a href="{{ path('app_listecourses_index', {'page': page + 1}) }}">Suivant</a>
+            {% endif %}
+        </div>
+    </div>
 
-
-						<a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">Consulter</a>
-					</p>
-				</div>
-
-			{% endfor %}
-
-
-		</div>
-	</div>
 {% endblock %}
