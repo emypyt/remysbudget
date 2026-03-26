@@ -1,52 +1,134 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Listecourses index
-{% endblock %}
+{% block title %}Listecourses index{% endblock %}
 
 {% block body %}
 
-	<div class="jsp">
-		<h1 class="titre">👋 Bienvenue
-			{{ app.user.pseudo }}</h1>
+    <div class="jsp">
+        <h1 class="titre">👋 Bienvenue {{ app.user.pseudo }}</h1>
 
+        <div class="stats-globales">
+            <h2>Mes statistiques</h2>
 
-		<div class="listes">
-			<div class="liste">
-				<h2>Nouvelle liste</h2>
+            <p>
+                <strong>Somme totale des achats :</strong>
+                {{ totalAchats|number_format(2, ',', ' ') }} €
+            </p>
 
-				<div class="contenu">
-					<form action="{{ path('app_listecourses_new') }}" method="post">
-						<input type="text" name="nom" placeholder="Nom de la liste" required>
-						<button type="submit" class="ajout">+ Ajouter une liste</button>
-					</form>
-				</div>
-			</div>
+            {% if achatPlusCher %}
+                <p>
+                    <strong>Article le plus cher :</strong>
+                    {{ achatPlusCher.article.nom }} :
+                    {{ prixMax|number_format(2, ',', ' ') }} €
+                </p>
+            {% else %}
+                <p>
+                    <strong>Article le plus cher :</strong>
+                    Aucun achat pour le moment
+                </p>
+            {% endif %}
 
+            {% if articleMoinsCher %}
+                <p>
+                    <strong>Article le moins cher :</strong>
+                    {{ articleMoinsCher.article.nom }} :
+                    {{ prixMin|number_format(2, ',', ' ') }} €
+                </p>
+            {% else %}
+                <p>
+                    <strong>Article le moins cher :</strong>
+                    Aucun achat pour le moment
+                </p>
+            {% endif %}
 
-			{% for listecourse in listecourses %}
-				<div class="liste">
-					<h2>{{ listecourse.nom }}</h2>
-					{% for produit in listecourse.articleListes|slice(0, 3) %}
-						<div class="produit">
-							<p>{{ produit.article.nom }}</p>
-							<p>Quantité :
-								{{ produit.quantite }}</p>
-							<img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}" style="max-width:100px; max-height:100px;">
+            <p>
+                <strong>Prix moyen par article :</strong>
+                {{ moyennePrix|number_format(2, ',', ' ') }} €
+            </p>
 
-						</div>
-					{% else %}
-						<p>Cette liste n'a pas encore d'article</p>
-					{% endfor %}
-					<p>
+            <div class="chart-container">
+                <canvas id="categoriesPieChart"></canvas>
+            </div>
 
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                const labels = {{ categoriesChart|json_encode|raw }};
+                const data = {{ montantsChart|json_encode|raw }};
 
-						<a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">Consulter</a>
-					</p>
-				</div>
+                const nb = labels.length;
 
-			{% endfor %}
+                const couleurs = labels.map((_, i) => {
+                    const lightness = 30 + (i * (50 / nb));
+                    return `hsl(220, 70%, ${lightness}%)`;
+                });
 
+                const ctx = document.getElementById('categoriesPieChart');
 
-		</div>
-	</div>
+                new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: couleurs,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            </script>
+        </div>
+
+        <div class="listes">
+            {% for listecourse in listecourses %}
+                <div class="liste">
+
+                    {% if listecourse is null %}
+                        <h2>Nouvelle liste</h2>
+
+                        <div class="contenu">
+                            <form action="{{ path('app_listecourses_new') }}" method="post">
+                                <input type="text" name="nom" placeholder="Nom de la liste" required>
+                                <button type="submit" class="ajout">+ Ajouter une liste</button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <h2>{{ listecourse.nom }}</h2>
+
+                        {% for produit in listecourse.articleListes|slice(0, 3) %}
+                            <div class="produit">
+                                <p>{{ produit.article.nom }}</p>
+                                <p>Quantité : {{ produit.quantite }}</p>
+                                <img src="{{ asset('images/' ~ produit.article.image) }}" alt="{{ produit.article.nom }}" style="max-width:100px; max-height:100px;">
+                            </div>
+                        {% else %}
+                            <p>Cette liste n'a pas encore d'article</p>
+                        {% endfor %}
+
+                        <p>
+                            <a href="{{ path('app_listecourses_edit', {'id': listecourse.id}) }}">Consulter</a>
+                        </p>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="{{ path('app_listecourses_index', {'page': page - 1}) }}">Précédent</a>
+            {% endif %}
+
+            <span>Page {{ page }} / {{ totalPages }}</span>
+
+            {% if page < totalPages %}
+                <a href="{{ path('app_listecourses_index', {'page': page + 1}) }}">Suivant</a>
+            {% endif %}
+        </div>
+    </div>
+
 {% endblock %}

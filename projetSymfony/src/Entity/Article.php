@@ -33,9 +33,22 @@ class Article
     #[ORM\OneToMany(mappedBy: 'article', targetEntity: ArticleListe::class, orphanRemoval: true)]
     private Collection $articleListes;
 
+    /**
+     * @var Collection<int, ArticleMagasin>
+     */
+    #[ORM\OneToMany(
+        mappedBy: 'article',
+        targetEntity: ArticleMagasin::class,
+        orphanRemoval: true,
+        cascade: ['remove']
+    )]
+    private Collection $articleMagasins;
+
     public function __construct()
     {
         $this->categories = new ArrayCollection();
+        $this->articleListes = new ArrayCollection();
+        $this->articleMagasins = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -119,5 +132,33 @@ class Article
 
         return $this;
     }
-   
+
+    /**
+     * @return Collection<int, ArticleMagasin>
+     */
+    public function getArticleMagasins(): Collection
+    {
+        return $this->articleMagasins;
+    }
+
+    public function addArticleMagasin(ArticleMagasin $articleMagasin): static
+    {
+        if (!$this->articleMagasins->contains($articleMagasin)) {
+            $this->articleMagasins->add($articleMagasin);
+            $articleMagasin->setArticle($this);
+        }
+
+        return $this;
+    }
+
+    public function removeArticleMagasin(ArticleMagasin $articleMagasin): static
+    {
+        if ($this->articleMagasins->removeElement($articleMagasin)) {
+            if ($articleMagasin->getArticle() === $this) {
+                $articleMagasin->setArticle(null);
+            }
+        }
+
+        return $this;
+    }
 }

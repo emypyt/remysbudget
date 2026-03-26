@@ -110,6 +110,6 @@ final class ArticleController extends AbstractController
             $entityManager->flush();
         }
 
-        return $this->redirect($request->headers->get('referer'));
+        return $this->redirectToRoute('app_admin');
     }
 }

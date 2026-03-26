@@ -3,9 +3,8 @@
 {% block title %}Choisir un pseudo{% endblock %}
 
 {% block body %}
-    <h1 class="titre">Choisis ton pseudo</h1>
-
     {{ form_start(pseudoForm) }}
+    <h1 class="titre">Choisis ton pseudo</h1>
     {{ form_row(pseudoForm.pseudo) }}
     <button type="submit" class="bouton">Valider</button>
     {{ form_end(pseudoForm) }}

@@ -21,10 +21,77 @@ use App\Repository\UserRepository;
 final class ListecoursesController extends AbstractController
 {
     #[Route(name: 'app_listecourses_index', methods: ['GET'])]
-    public function index(ListecoursesRepository $listecoursesRepository): Response
+    public function index(Request $request, ListecoursesRepository $listecoursesRepository): Response
     {
+        $listecoursesAll = $listecoursesRepository->findByUser($this->getUser());
+
+        $totalAchats = 0;
+        $totalQuantite = 0;
+        $achatPlusCher = null;
+        $prixMax = 0;
+        $articleMoinsCher = null;
+        $prixMin = null;
+        $depensesParCategorie = [];
+
+        foreach ($listecoursesAll as $listecourse) {
+            foreach ($listecourse->getArticleListes() as $articleListe) {
+                if ($articleListe->isAchete() && $articleListe->getPrixUnitaire() !== null) {
+                    $quantite = $articleListe->getQuantite();
+                    $prix = $articleListe->getPrixUnitaire();
+                    $montant = $quantite * $prix;
+
+                    $totalAchats += $montant;
+                    $totalQuantite += $quantite;
+
+                    if ($prix > $prixMax) {
+                        $prixMax = $prix;
+                        $achatPlusCher = $articleListe;
+                    }
+
+                    if ($prixMin === null || $prix < $prixMin) {
+                        $prixMin = $prix;
+                        $articleMoinsCher = $articleListe;
+                    }
+
+                    foreach ($articleListe->getArticle()->getCategories() as $categorie) {
+                        $nomCategorie = $categorie->getNom();
+
+                        if (!isset($depensesParCategorie[$nomCategorie])) {
+                            $depensesParCategorie[$nomCategorie] = 0;
+                        }
+
+                        $depensesParCategorie[$nomCategorie] += $montant;
+                    }
+                }
+            }
+        }
+
+        $moyennePrix = $totalQuantite > 0 ? $totalAchats / $totalQuantite : 0;
+
+        array_unshift($listecoursesAll, null);
+
+        $page = max(1, $request->query->getInt('page', 1));
+        $parPage = 3;
+
+        $totalListes = count($listecoursesAll);
+        $totalPages = max(1, (int) ceil($totalListes / $parPage));
+        $page = min($page, $totalPages);
+
+        $offset = ($page - 1) * $parPage;
+        $listecourses = array_slice($listecoursesAll, $offset, $parPage);
+
         return $this->render('listecourses/index.html.twig', [
-            'listecourses' => $listecoursesRepository->findByUser($this->getUser()),
+            'listecourses' => $listecourses,
+            'totalAchats' => $totalAchats,
+            'achatPlusCher' => $achatPlusCher,
+            'prixMax' => $prixMax,
+            'articleMoinsCher' => $articleMoinsCher,
+            'prixMin' => $prixMin,
+            'moyennePrix' => $moyennePrix,
+            'categoriesChart' => array_keys($depensesParCategorie),
+            'montantsChart' => array_values($depensesParCategorie),
+            'page' => $page,
+            'totalPages' => $totalPages,
         ]);
     }
 
