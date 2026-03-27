@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:8889
--- Généré le : jeu. 26 mars 2026 à 22:17
+-- Généré le : ven. 27 mars 2026 à 06:59
 -- Version du serveur : 8.0.44
 -- Version de PHP : 8.3.30
 
@@ -106,21 +106,22 @@ CREATE TABLE `article_liste` (
   `achete` tinyint NOT NULL,
   `article_id` int NOT NULL,
   `liste_id` int NOT NULL,
-  `prix_unitaire` double DEFAULT NULL
+  `prix_unitaire` double DEFAULT NULL,
+  `magasin_id` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `article_liste`
 --
 
-INSERT INTO `article_liste` (`id`, `quantite`, `achete`, `article_id`, `liste_id`, `prix_unitaire`) VALUES
-(12, 1, 1, 26, 10, 5.2),
-(13, 1, 1, 28, 10, 1.8),
-(14, 2, 0, 27, 11, NULL),
-(15, 1, 0, 28, 11, NULL),
-(16, 2, 0, 24, 11, NULL),
-(17, 1, 0, 16, 11, NULL),
-(18, 1, 0, 12, 11, NULL);
+INSERT INTO `article_liste` (`id`, `quantite`, `achete`, `article_id`, `liste_id`, `prix_unitaire`, `magasin_id`) VALUES
+(12, 1, 1, 26, 10, 5.2, NULL),
+(13, 1, 1, 28, 10, 1.8, NULL),
+(14, 2, 0, 27, 11, NULL, NULL),
+(15, 1, 0, 28, 11, NULL, NULL),
+(16, 2, 0, 24, 11, NULL, NULL),
+(17, 1, 0, 16, 11, NULL, NULL),
+(18, 1, 0, 12, 11, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -439,7 +440,8 @@ ALTER TABLE `article_categorie`
 ALTER TABLE `article_liste`
   ADD PRIMARY KEY (`id`),
   ADD KEY `IDX_8B4558E57294869C` (`article_id`),
-  ADD KEY `IDX_8B4558E5E85441D8` (`liste_id`);
+  ADD KEY `IDX_8B4558E5E85441D8` (`liste_id`),
+  ADD KEY `IDX_8B4558E520096AE3` (`magasin_id`);
 
 --
 -- Index pour la table `article_magasin`
@@ -562,6 +564,7 @@ ALTER TABLE `article_categorie`
 -- Contraintes pour la table `article_liste`
 --
 ALTER TABLE `article_liste`
+  ADD CONSTRAINT `FK_8B4558E520096AE3` FOREIGN KEY (`magasin_id`) REFERENCES `magasin` (`id`),
   ADD CONSTRAINT `FK_8B4558E57294869C` FOREIGN KEY (`article_id`) REFERENCES `article` (`id`),
   ADD CONSTRAINT `FK_8B4558E5E85441D8` FOREIGN KEY (`liste_id`) REFERENCES `listecourses` (`id`);
 
