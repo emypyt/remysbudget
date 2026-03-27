@@ -52,6 +52,10 @@ puis
 ### 4.    Exécuter les migrations pour créer les tables
 Toujour dans le terminal, tapez :
 
+si fixture bundle n'est pas installé
+```composer require doctrine/doctrine-fixture-bundle --dev``` 
+
+
 ```php bin/console doctrine:migrations:migrate```
 
 puis répondez **yes** à la question posée.
