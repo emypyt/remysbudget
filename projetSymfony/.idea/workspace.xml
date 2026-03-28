@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1fa7d078-a771-447f-abb5-cca57db20daf" name="Changes" comment="" />
+    <list default="true" id="1fa7d078-a771-447f-abb5-cca57db20daf" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/assets/controllers.json" beforeDir="false" afterPath="$PROJECT_DIR$/assets/controllers.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/reference.php" beforeDir="false" afterPath="$PROJECT_DIR$/config/reference.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/migrations/Version20260326222213.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/migrations/Version20260326222222.php" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -209,6 +215,7 @@
       <workItem from="1774022616248" duration="2011000" />
       <workItem from="1774529933051" duration="15085000" />
       <workItem from="1774593480934" duration="2569000" />
+      <workItem from="1774693765840" duration="124000" />
     </task>
     <servers />
   </component>
