@@ -1,3 +1,12 @@
+{% extends 'base.html.twig' %}
+
+
+{% block title %}
+	Partager {{ listecourse.nom }}
+{% endblock %}
+
+{% block body %}
+
 <h1>Partager la liste "{{ listecourse.nom }}"</h1>
 
 <form method="post">
@@ -13,3 +22,5 @@
 {% endif %}
 
 </form>
+
+{% endblock %}
