@@ -28,7 +28,7 @@ taper : ```git clone https://forge.univ-lyon1.fr/p2401210/projetsymfony.git```
 ### 2.    Installer les dépendances avec Composer
 Toujours dans ce même terminal, taper :
 
-```cd projetsymfony```
+```cd projetsymfony/projetsymfony```
 
 puis
 
