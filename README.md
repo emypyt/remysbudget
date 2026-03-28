@@ -52,6 +52,10 @@ puis
 ### 4.    Exécuter les migrations pour créer les tables
 Toujour dans le terminal, tapez :
 
+si fixture bundle n'est pas installé
+```composer require doctrine/doctrine-fixtures-bundle --dev``` 
+
+
 ```php bin/console doctrine:migrations:migrate```
 
 puis répondez **yes** à la question posée.
@@ -84,7 +88,7 @@ Sur un navigateur, se rendre à l'adresse : _http://liste2courses.local_
 * une fois les courses terminées, accédez aux statistiques de vos achats pour vous rendre compte que l'inflation ne s'arrête jamais
 
 ### Si vous êtes un administrateur :
-* connectez-vous ou créez un compte (avec *minh@ad.fr* comme adresse mail)
+* connectez-vous (avec *minh@ad.fr* comme adresse mail et *Mdp123!* comme mot de passe)
 * cliquez sur l'onglet **Articles** pour modifier un article (image, catégorie ou nom), ajouter ou supprimer un article, ou encore gérer le prix d'un article en fonction du magasin.
 * cliquez sur l'onglet **Catégories** pour modifier une catégorie, ajouter ou supprimer une catégorie.
 * cliquez sur l'onglet **Magasins** pour modifier un magasin (adresse ou nom), ajouter ou supprimer un magasin.
