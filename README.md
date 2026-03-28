@@ -37,15 +37,11 @@ puis
 ### 3.    Créer la base de données
 Dans le fichier **projetsymfony/projetsymfony/.env** modifier cette ligne
 ```
-DATABASE_URL="mysql://root:password@127.0.0.1:3306/projetsymfony"
+DATABASE_URL="mysql://root:password@127.0.0.1:3306/projetsymfony?serverVersion=8.0&charset=utf8mb4"
 ```
 en remplaçant **root** par votre nom d'utilisateur phpMyAdmin et **password** par votre mot de passe.
 
-Dans le terminal que vous avez ouvert plus tôt, taper :
-
-```cd projetsymfony```
-
-puis
+Dans le terminal ouvert plus tôt, taper :
 
 ```php bin/console doctrine:database:create```
 
@@ -60,9 +56,11 @@ si fixture bundle n'est pas installé
 
 puis répondez **yes** à la question posée.
 
-Enfin ajoutez les éléments en base de données grâce à la commande 
+Enfin, ajoutez les éléments en base de données grâce à la commande 
 
 ```php bin/console doctrine:fixtures:load```
+
+puis répondez **yes** à la question posée.
 
 ### 5.    Lancer un serveur local
 Lancez votre serveur (WAMP/MAMP)
