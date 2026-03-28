@@ -60,6 +60,9 @@ si fixture bundle n'est pas installé
 
 puis répondez **yes** à la question posée.
 
+Enfin ajoutez les éléments en base de données grâce à la commande 
+
+```php bin/console doctrine:fixtures:load```
 
 ### 5.    Lancer un serveur local
 Lancez votre serveur (WAMP/MAMP)
